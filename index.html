@@ -85,6 +85,22 @@ svg.i{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .gact{display:flex;gap:8px}.gact .btn{flex:1;padding:10px 12px}
 .saved{color:var(--muted);font-size:.8rem;align-self:center}
 
+.room-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.joinbox{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px;width:min(420px,100%)}
+.joinbox input{flex:1;min-width:0;text-align:center;letter-spacing:5px;font-size:1.3rem;font-weight:900;text-transform:uppercase;direction:ltr;padding:10px;border-radius:14px;background:rgba(0,0,0,.3);border:1px solid var(--line);color:var(--fg)}
+.joinbox p{width:100%;margin:0;color:var(--muted);text-align:center;min-height:1.4em}
+.roombar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid rgba(94,230,154,.45);border-radius:16px;padding:8px 14px;margin-bottom:12px;font-size:.9rem}
+.roombar b{direction:ltr;unicode-bidi:isolate;letter-spacing:3px;font-size:1.15rem;font-weight:900;color:var(--ok)}
+.live{width:10px;height:10px;border-radius:50%;background:var(--ok);animation:live 1.6s infinite;flex:none}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(94,230,154,.6)}100%{box-shadow:0 0 0 10px rgba(94,230,154,0)}}
+.muted{color:var(--muted)}
+.btn.sm{padding:6px 12px;font-size:.85rem;border-radius:10px}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);color:#fff;padding:10px 18px;border-radius:12px;z-index:40;font-weight:700;max-width:90vw;text-align:center}
+.viewnote{display:none}
+body.viewer .viewnote{display:block;color:var(--muted);text-align:center;margin:0}
+body.viewer .adj,body.viewer #reveal,body.viewer #pause,body.viewer #close,body.viewer #award,body.viewer #quit,body.viewer #tomine,body.viewer #reset,body.viewer #again,body.viewer #back,body.viewer .startbar{display:none !important}
+body.viewer .tile,body.viewer .card,body.viewer .teamtab{cursor:default}
+
 /* ---------- setup ---------- */
 .topbar{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .topbar h1{font-size:clamp(1.4rem,4vw,2rem);margin:0;font-weight:900;flex:1}
@@ -290,6 +306,7 @@ label.f.t1 input{border-color:rgba(255,122,89,.5)} label.f.t2 input{border-color
 </head>
 <body>
 <div class="wrap">
+<div id="roombar" class="roombar" hidden></div>
 
 <section id="welcome">
   <div class="orbit" id="orbit" aria-hidden="true"><div class="ring"></div><div class="core">؟</div></div>
@@ -297,6 +314,8 @@ label.f.t1 input{border-color:rgba(255,122,89,.5)} label.f.t2 input{border-color
   <p class="welcome-sub">فريقين، ست فئات، ستة وثلاثين سؤال تصعب كل ما زادت النقاط. مين يعرف أكثر؟</p>
   <div class="stats" id="stats"></div>
   <div class="welcome-actions"><button class="btn big" id="go">يلا نبدأ</button><button class="btn ghost big" id="mine">ألعابي</button></div>
+  <div class="room-actions"><button class="btn ghost" id="mkroom">إنشاء غرفة</button><button class="btn ghost" id="joinbtn">دخول غرفة بكود</button></div>
+  <div class="joinbox" id="joinbox" hidden><input id="joincode" maxlength="6" placeholder="الكود" autocomplete="off" autocapitalize="characters" aria-label="كود الغرفة"><button class="btn" id="joingo">دخول</button><p id="joinmsg"></p></div>
   <div class="steps">
     <div class="step"><i>١</i><b>اختاروا الفئات</b><span>كل فريق ياخذ ٣ فئات من القائمة.</span></div>
     <div class="step"><i>٢</i><b>تناوبوا على الأسئلة</b><span>من ١٠٠ إلى ٦٠٠ نقطة، والعداد شغال.</span></div>
@@ -370,6 +389,7 @@ label.f.t1 input{border-color:rgba(255,122,89,.5)} label.f.t2 input{border-color
       <div class="bar"><i id="bar"></i></div>
       <button class="btn ghost" id="pause">إيقاف</button>
     </div>
+    <p class="viewnote">تشاهد فقط، الليدر هو اللي يتحكم بالسؤال</p>
     <div class="ans" id="ans" hidden><small>الجواب</small><span id="atext"></span></div>
     <div class="award" id="award" hidden></div>
     <div class="qactions">
@@ -456,14 +476,16 @@ const byId = Object.fromEntries(DATA.map(c => [c.id, c]));
 
 let used = loadUsed();
 function loadUsed(){ try { return new Set(JSON.parse(localStorage.getItem(LS_KEY) || "[]")); } catch(e){ return new Set(); } }
-function saveUsed(){ try { localStorage.setItem(LS_KEY, JSON.stringify([...used])); } catch(e){} }
+function saveUsed(){ if (role === "viewer") return; try { localStorage.setItem(LS_KEY, JSON.stringify([...used])); } catch(e){} }
 
 let picks = {1:[], 2:[]}, active = 1, game = null, filterG = "الكل";
 const norm = t => String(t).toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[\u064B-\u0652ـ]/g, "").replace(/\s+/g, " ").trim();
 
+let currentScreen = "welcome";
 function show(screen){
+  currentScreen = screen;
   ["welcome","setup","mygames","play","end"].forEach(s => $(s).hidden = s !== screen);
-  $("startbar").hidden = screen !== "setup";
+  $("startbar").hidden = screen !== "setup" || role === "viewer";
   window.scrollTo(0,0);
 }
 
@@ -500,7 +522,7 @@ function renderSetup(){
       <span class="tn"><span class="dot"></span>${esc(teamName(t))}<span class="now">يختار الحين</span></span>
       <div class="slots">${[0,1,2].map(k => picks[t][k] ? art(picks[t][k], "slot full") : `<span class="slot"></span>`).join("")}</div>
     </button>`).join("");
-  $("tabs").querySelectorAll("button").forEach(b => b.onclick = () => { active = +b.dataset.t; renderSetup(); });
+  $("tabs").querySelectorAll("button").forEach(b => b.onclick = () => { if (role === "viewer") return toast("الليدر هو اللي يختار"); active = +b.dataset.t; renderSetup(); });
 
   const groups = [...new Set(DATA.map(c => c.group))].sort((a,b) => {
     const ia = GROUP_ORDER.indexOf(a), ib = GROUP_ORDER.indexOf(b);
@@ -526,6 +548,7 @@ function renderSetup(){
     </div></div>`).join("");
   $("cats").innerHTML = html || `<div class="empty">ما فيه فئة بهذا الاسم.</div>`;
   $("cats").querySelectorAll(".card").forEach(b => b.onclick = () => {
+    if (role === "viewer") return toast("تقدر تتصفح الفئات، بس الليدر هو اللي يختار");
     const id = b.dataset.id;
     if (picks[1].includes(id)) picks[1] = picks[1].filter(x => x !== id);
     else if (picks[2].includes(id)) picks[2] = picks[2].filter(x => x !== id);
@@ -539,6 +562,7 @@ function renderSetup(){
   $("start").disabled = !ready;
   $("hint").textContent = ready ? "جاهزين! اضغطوا ابدأ اللعب." :
     `دور ${teamName(active)}: اختاروا ${nf.format(3 - picks[active].length)} ${3 - picks[active].length === 1 ? "فئة" : "فئات"}. اضغط على الفئة مرة ثانية لإلغائها.`;
+  sync();
 }
 
 function pickQuestion(cat, level){
@@ -591,6 +615,7 @@ function renderBoard(){
   }
   $("board").innerHTML = h;
   $("board").querySelectorAll(".tile[data-c]").forEach(b => b.onclick = () => openTile(+b.dataset.c, +b.dataset.r));
+  sync();
 }
 
 /* world map: Natural Earth borders via world-atlas (TopoJSON), loaded once */
@@ -656,9 +681,15 @@ function drawMap(el, m){
 let cur = null, timer = null, endAt = 0, left = 0, paused = false;
 
 function openTile(ci, r){
+  if (role === "viewer") return;
   const col = game.cols[ci], tile = col.tiles[r];
-  cur = {col, tile};
+  cur = {col, tile, ci, r, revealed: false};
   used.add(tile.key); saveUsed();
+  showTile(col, tile);
+  left = game.secs * 1000; paused = false; runTimer();
+  sync();
+}
+function showTile(col, tile){
   $("qcat").innerHTML = art(col.id) + esc(catName(col.id));
   $("qpts").textContent = nf.format(tile.level * 100) + " نقطة";
   $("qtext").textContent = tile.q;
@@ -677,14 +708,13 @@ function openTile(ci, r){
   }
   if (tile.m){
     media.innerHTML = '<div class="mapload">جاري تحميل الخريطة…</div>';
-    loadWorld().then(() => { if (cur && cur.tile === tile) drawMap(media, tile.m); })
-      .catch(() => { if (cur && cur.tile === tile) media.innerHTML = `<div class="mapload">ما قدرت أحمّل الخريطة، تأكدوا من الإنترنت.<br>تلميح بدالها: ${esc(tile.h)}</div>`; });
+    loadWorld().then(() => { if (cur && cur.tile.key === tile.key) drawMap(media, tile.m); })
+      .catch(() => { if (cur && cur.tile.key === tile.key) media.innerHTML = `<div class="mapload">ما قدرت أحمّل الخريطة، تأكدوا من الإنترنت.<br>تلميح بدالها: ${esc(tile.h)}</div>`; });
   }
   $("atext").textContent = tile.a;
   $("ans").hidden = true; $("award").hidden = true;
   $("reveal").hidden = false; $("pause").hidden = false; $("pause").textContent = "إيقاف";
   $("modal").hidden = false;
-  left = game.secs * 1000; paused = false; runTimer();
 }
 
 function runTimer(){
@@ -716,9 +746,11 @@ function beep(){
 $("pause").onclick = () => {
   if (paused){ paused = false; $("pause").textContent = "إيقاف"; runTimer(); }
   else { paused = true; clearInterval(timer); $("pause").textContent = "كمّل"; }
+  sync();
 };
 $("reveal").onclick = () => {
   clearInterval(timer);
+  if (cur) cur.revealed = true;
   $("ans").hidden = false; $("reveal").hidden = true; $("pause").hidden = true;
   $("award").hidden = false;
   $("award").innerHTML =
@@ -726,10 +758,11 @@ $("reveal").onclick = () => {
     `<button class="btn a2" data-w="2">${esc(game.names[2])}</button>` +
     `<button class="btn ghost" data-w="0">ما أحد جاوب</button>`;
   $("award").querySelectorAll("button").forEach(b => b.onclick = () => award(+b.dataset.w));
+  sync();
 };
-function closeModal(){ clearInterval(timer); $("modal").hidden = true; cur = null; }
+function closeModal(){ clearInterval(timer); $("modal").hidden = true; cur = null; sync(); }
 $("close").onclick = closeModal;
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("modal").hidden) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("modal").hidden && role !== "viewer") closeModal(); });
 
 function award(w){
   cur.tile.done = true; cur.tile.by = w;
@@ -742,10 +775,13 @@ function award(w){
 }
 
 function finish(){
+  game.finished = true; saveGame();
+  renderEnd(); sync();
+}
+function renderEnd(){
   const [a, b] = [game.scores[1], game.scores[2]];
   const msg = a === b ? "تعادل!" : "الفائز: " + game.names[a > b ? 1 : 2];
-  game.finished = true; saveGame();
-  show("end");
+  if (currentScreen !== "end") show("end");
   $("end").innerHTML = `<div class="trophy"><svg class="i" viewBox="0 0 24 24">${ICONS.trophy}</svg></div>
     <h1>${esc(msg)}</h1>
     <p class="big"><span class="a">${esc(game.names[1])} ${nf.format(a)}</span> — <span class="b">${nf.format(b)} ${esc(game.names[2])}</span></p>
@@ -767,7 +803,7 @@ $("mine").onclick = $("tomine").onclick = () => { show("mygames"); renderMine();
 function loadGames(){ try { return JSON.parse(localStorage.getItem(GAMES_KEY) || "[]"); } catch(e){ return []; } }
 function storeGames(list){ try { localStorage.setItem(GAMES_KEY, JSON.stringify(list)); } catch(e){} }
 function saveGame(){
-  if (!game) return;
+  if (!game || role === "viewer") return;
   game.updated = Date.now();
   const list = loadGames().filter(g => g.id !== game.id);
   list.unshift(game);
@@ -801,6 +837,109 @@ function renderMine(){
 }
 $("quit").onclick = newGame;
 $("start").onclick = startGame;
+$("secs").onchange = () => sync();
+
+/* ---------- rooms: the leader hosts, friends watch (peer-to-peer via PeerJS) ---------- */
+let role = "local", peer = null, conns = [], hostConn = null, roomCode = "", syncT = 0;
+const PEER_JS = "https://cdn.jsdelivr.net/npm/peerjs@1.5/dist/peerjs.min.js";
+const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const mkCode = () => Array.from({length: 5}, () => CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]).join("");
+const pid = code => "tahaddi-alfeat-" + code;
+function toast(t){
+  let el = document.querySelector(".toast");
+  if (!el){ el = document.createElement("div"); el.className = "toast"; document.body.appendChild(el); }
+  el.textContent = t; el.hidden = false;
+  clearTimeout(el._t); el._t = setTimeout(() => el.hidden = true, 2600);
+}
+function loadPeer(){
+  if (window.Peer) return Promise.resolve();
+  return new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = PEER_JS; sc.onload = res; sc.onerror = () => rej(new Error("peer")); document.head.appendChild(sc); });
+}
+function snapshot(){
+  const scr = currentScreen === "welcome" ? "setup" : currentScreen === "mygames" ? (game && !game.finished ? "play" : "setup") : currentScreen;
+  return {screen: scr, names: {1: teamName(1), 2: teamName(2)}, secs: $("secs").value, picks, active, game,
+    modal: cur ? {ci: cur.ci, r: cur.r, revealed: !!cur.revealed, paused, left: paused ? left : Math.max(0, endAt - Date.now())} : null};
+}
+function sync(){
+  if (role !== "host" || !conns.length) return;
+  clearTimeout(syncT);
+  syncT = setTimeout(() => { const sn = snapshot(); conns.forEach(c => { try { c.send(sn); } catch(e){} }); }, 40);
+}
+function applySnap(sn){
+  if (!sn || !sn.screen) return;
+  $("n1").value = sn.names[1]; $("n2").value = sn.names[2]; $("secs").value = sn.secs;
+  picks = sn.picks; active = sn.active; game = sn.game;
+  if (currentScreen !== sn.screen) show(sn.screen);
+  if (sn.screen === "setup") renderSetup();
+  else if (sn.screen === "play" && game) renderBoard();
+  else if (sn.screen === "end" && game) renderEnd();
+  if (sn.modal && game && sn.screen === "play"){
+    const col = game.cols[sn.modal.ci], tile = col.tiles[sn.modal.r];
+    if (!cur || cur.tile.key !== tile.key || $("modal").hidden){ cur = {col, tile, ci: sn.modal.ci, r: sn.modal.r}; showTile(col, tile); }
+    cur.col = col; cur.tile = tile;
+    $("ans").hidden = !sn.modal.revealed;
+    paused = sn.modal.paused; left = sn.modal.left;
+    if (sn.modal.revealed || paused){ clearInterval(timer); paintTimer(); } else runTimer();
+  } else if (!$("modal").hidden){ clearInterval(timer); $("modal").hidden = true; cur = null; }
+}
+function setViewerInputs(){ ["n1", "n2", "secs"].forEach(id => $(id).disabled = role === "viewer"); }
+function renderRoom(){
+  const rb = $("roombar");
+  if (role === "local"){ rb.hidden = true; return; }
+  rb.hidden = false;
+  rb.innerHTML = role === "host"
+    ? `<span class="live"></span><span>غرفة <b>${esc(roomCode)}</b></span><span class="muted">${nf.format(conns.length)} مشاهد</span><button class="btn ghost sm" id="copycode">نسخ الكود</button><button class="link" id="leave">إغلاق الغرفة</button>`
+    : `<span class="live"></span><span>تشاهد غرفة <b>${esc(roomCode)}</b></span><span class="muted">الليدر هو اللي يختار</span><button class="link" id="leave">خروج</button>`;
+  $("leave").onclick = leaveRoom;
+  const cp = $("copycode");
+  if (cp) cp.onclick = () => { try { navigator.clipboard.writeText(roomCode).then(() => toast("انسخ الكود: " + roomCode), () => toast("الكود: " + roomCode)); } catch(e){ toast("الكود: " + roomCode); } };
+}
+function leaveRoom(){
+  const wasViewer = role === "viewer";
+  try { if (peer) peer.destroy(); } catch(e){}
+  peer = null; conns = []; hostConn = null; role = "local"; roomCode = "";
+  document.body.classList.remove("viewer", "host"); setViewerInputs(); renderRoom();
+  if (wasViewer){ clearInterval(timer); $("modal").hidden = true; cur = null; game = null; picks = {1:[], 2:[]}; active = 1; show("welcome"); }
+}
+async function createRoom(){
+  $("mkroom").disabled = true;
+  try { await loadPeer(); } catch(e){ $("mkroom").disabled = false; return toast("ما قدرت أشغّل الغرف، تأكد من الإنترنت"); }
+  const tryOpen = () => {
+    roomCode = mkCode();
+    peer = new Peer(pid(roomCode));
+    peer.on("open", () => { role = "host"; document.body.classList.add("host"); $("mkroom").disabled = false; renderRoom(); show("setup"); renderSetup(); toast("الغرفة جاهزة، أرسل الكود لخويك: " + roomCode); });
+    peer.on("error", e => {
+      if (e.type === "unavailable-id"){ try { peer.destroy(); } catch(x){} tryOpen(); }
+      else if (role !== "host"){ $("mkroom").disabled = false; toast("ما قدرت أسوي الغرفة، جرّب مرة ثانية"); }
+    });
+    peer.on("disconnected", () => { try { peer.reconnect(); } catch(x){} });
+    peer.on("connection", c => {
+      c.on("open", () => { conns.push(c); renderRoom(); c.send(snapshot()); toast("دخل مشاهد جديد"); });
+      c.on("close", () => { conns = conns.filter(x => x !== c); renderRoom(); });
+    });
+  };
+  tryOpen();
+}
+async function joinRoom(){
+  const code = $("joincode").value.trim().toUpperCase();
+  const msg = t => $("joinmsg").textContent = t;
+  if (code.length < 5) return msg("اكتب الكود كامل (٥ خانات)");
+  msg("جاري الاتصال…");
+  try { await loadPeer(); } catch(e){ return msg("ما قدرت أتصل، تأكد من الإنترنت"); }
+  if (peer){ try { peer.destroy(); } catch(e){} }
+  peer = new Peer();
+  peer.on("open", () => {
+    hostConn = peer.connect(pid(code), {reliable: true});
+    hostConn.on("open", () => { role = "viewer"; roomCode = code; document.body.classList.add("viewer"); setViewerInputs(); renderRoom(); msg(""); });
+    hostConn.on("data", applySnap);
+    hostConn.on("close", () => { if (role === "viewer"){ toast("انقطع الاتصال بالغرفة"); leaveRoom(); } });
+  });
+  peer.on("error", e => msg(e.type === "peer-unavailable" ? "الكود غلط أو الغرفة مسكّرة" : "مشكلة في الاتصال، جرّب مرة ثانية"));
+}
+$("mkroom").onclick = createRoom;
+$("joinbtn").onclick = () => { $("joinbox").hidden = !$("joinbox").hidden; if (!$("joinbox").hidden) $("joincode").focus(); };
+$("joingo").onclick = joinRoom;
+$("joincode").addEventListener("keydown", e => { if (e.key === "Enter") joinRoom(); });
 $("reset").onclick = () => {
   used = new Set(); saveUsed(); renderSetup();
   $("hint").textContent = "تم تصفير الأسئلة المستخدمة.";
