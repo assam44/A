@@ -10,6 +10,14 @@
 <meta property="og:description" content="اختاروا فئاتكم وتحدوا بعض: أنمي، كورة، دين، جغرافيا وأعلام. أكثر من ١٢٠٠ سؤال متدرج الصعوبة.">
 <meta property="og:type" content="website">
 <meta name="robots" content="index, follow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#8b6cff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="تحدي الفئات">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:search" content="لعبة أسئلة ومسابقات لفريقين على طريقة جيوباردي: كل فريق يختار ثلاث فئات، ثم يتناوبون على لوحة أسئلة من ١٠٠ إلى ٦٠٠ نقطة مع عداد وقت. فئات في الأنمي وكرة القدم والدين والجغرافيا والمسلسلات والمعلومات العامة. تصميم داكن بألوان برتقالية وزرقاء وبطاقات بأيقونات.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/arabic-500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/arabic-700.css">
@@ -102,6 +110,22 @@ body.viewer .adj,body.viewer #reveal,body.viewer #pause,body.viewer #close,body.
 body.viewer .tile,body.viewer .card,body.viewer .teamtab{cursor:default}
 
 .acct{margin-top:12px;display:flex;justify-content:center}
+.admlink{margin-top:18px;font-size:.85rem}
+#admin .bar2{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#admin .bar2 .btn{padding:10px 16px}
+.admstat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:.92rem}
+.admstat.dirty{border-color:var(--t1);background:#fff4ef}
+.admsel{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:6px}
+.qrow{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;text-align:start;width:100%;margin-bottom:8px;color:var(--fg)}
+.qrow .lv{flex:none;background:var(--gold);color:#2a1d00;font-weight:900;border-radius:99px;padding:1px 10px;font-size:.78rem;margin-top:2px}
+.qrow .tx{flex:1;min-width:0}
+.qrow .tx b{display:block;font-weight:700;overflow-wrap:anywhere}
+.qrow .tx span{color:var(--ok);font-size:.9rem;overflow-wrap:anywhere}
+.qrow .tx small{display:block;color:var(--muted);font-size:.75rem}
+.qrow.edited{border-color:var(--t1)}
+textarea.ed{width:100%;border-radius:12px;border:1px solid var(--line);padding:10px 12px;background:#fff;color:var(--fg);font:inherit;resize:vertical}
+.qimg{max-width:min(420px,90%);max-height:42vh;border-radius:14px;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+.installtip{margin-top:14px;background:var(--surface);border:1px dashed var(--accent);border-radius:14px;padding:10px 14px;max-width:460px;font-size:.9rem;color:var(--fg)}
 .authcard{width:min(440px,100%);gap:12px}
 .authcard h2{margin:0;font-size:1.4rem;font-weight:900}
 .authcard .f{flex:none;margin-bottom:4px}
@@ -332,7 +356,9 @@ body.playmode .roombar{background:#fff;color:#1d1b3a}
   <div class="welcome-actions"><button class="btn big" id="go">يلا نبدأ</button><button class="btn ghost big" id="mine">ألعابي</button></div>
   <div class="room-actions"><button class="btn ghost" id="mkroom">إنشاء غرفة</button><button class="btn ghost" id="joinbtn">دخول غرفة بكود</button></div>
   <div class="room-actions"><button class="btn ghost" id="savebtn">حفظ تقدّمي</button><button class="btn ghost" id="loadbtn">استرجاع تقدّمي</button></div>
+  <div class="installtip" id="installtip" hidden>نصيحة: ثبّت اللعبة كتطبيق عشان ما ينمسح تقدّمك. في سفاري اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»، وافتحها بعدها من الأيقونة دايماً.</div>
   <div class="acct"><button class="btn ghost" id="loginbtn" hidden>تسجيل الدخول لحفظ تقدّمك</button></div>
+  <button class="link admlink" id="admbtn">دخول المشرف</button>
   <div class="joinbox" id="joinbox" hidden><input id="joincode" maxlength="6" placeholder="الكود" autocomplete="off" autocapitalize="characters" aria-label="كود الغرفة"><button class="btn" id="joingo">دخول</button><p id="joinmsg"></p></div>
   <div class="steps">
     <div class="step"><i>١</i><b>اختاروا الفئات</b><span>كل فريق ياخذ ٣ فئات من القائمة.</span></div>
@@ -366,6 +392,29 @@ body.playmode .roombar{background:#fff;color:#1d1b3a}
   </div>
   <div id="cats"></div>
   <div style="text-align:center;margin-top:22px"><button class="link" id="reset">تصفير الأسئلة المستخدمة</button></div>
+</section>
+
+<section id="admin" hidden>
+  <div class="topbar">
+    <button class="iconbtn" id="back3" aria-label="رجوع للبداية"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <h1>لوحة المشرف</h1>
+  </div>
+  <div class="admstat" id="admstat"></div>
+  <div class="bar2">
+    <button class="btn" id="admadd">إضافة سؤال</button>
+    <button class="btn" id="admpub">نشر التعديلات للجميع</button>
+    <button class="btn ghost" id="admset">إعدادات النشر</button>
+    <button class="btn ghost" id="admdl">تحميل ملف الأسئلة</button>
+    <button class="btn ghost" id="admundo">إلغاء التعديلات غير المنشورة</button>
+    <button class="btn ghost" id="admlock">قفل اللوحة</button>
+  </div>
+  <div class="admsel">
+    <select id="admcat" aria-label="الفئة"></select>
+    <div class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="admq" placeholder="ابحث في الأسئلة والأجوبة" aria-label="بحث في الأسئلة"></div>
+  </div>
+  <div class="chips" id="admlv"></div>
+  <p class="muted" id="admcount" style="margin:8px 0"></p>
+  <div id="admlist"></div>
 </section>
 
 <section id="mygames" hidden>
@@ -413,6 +462,43 @@ body.playmode .roombar{background:#fff;color:#1d1b3a}
     </div>
     <p id="savemsg" class="muted" style="margin:0;min-height:1.4em"></p>
     <div class="qactions"><button class="btn ghost" id="closesave">إغلاق</button></div>
+  </div>
+</div>
+
+<div class="modal" id="pwm" hidden role="dialog" aria-modal="true" aria-labelledby="pwtitle">
+  <div class="qcard authcard">
+    <h2 id="pwtitle">دخول المشرف</h2>
+    <p class="muted" id="pwnote" style="margin:0"></p>
+    <label class="f" for="pw1">كلمة السر<input type="password" id="pw1" dir="ltr" autocomplete="current-password"></label>
+    <label class="f" for="pw2" id="pw2l" hidden>أعد كتابة كلمة السر<input type="password" id="pw2" dir="ltr" autocomplete="new-password"></label>
+    <p id="pwmsg" class="muted" style="margin:0;min-height:1.4em"></p>
+    <div class="qactions"><button class="btn" id="pwok">دخول</button><button class="btn ghost" id="pwclose">إغلاق</button></div>
+  </div>
+</div>
+
+<div class="modal" id="edm" hidden role="dialog" aria-modal="true" aria-labelledby="edtitle">
+  <div class="qcard authcard" style="width:min(560px,100%)">
+    <h2 id="edtitle">تعديل سؤال</h2>
+    <label class="f" for="edcat">الفئة<select id="edcat"></select></label>
+    <label class="f" for="edlv">النقاط (الصعوبة)<select id="edlv"></select></label>
+    <label class="f" for="edq">السؤال<textarea class="ed" id="edq" rows="3"></textarea></label>
+    <label class="f" for="eda">الجواب<textarea class="ed" id="eda" rows="2"></textarea></label>
+    <label class="f" for="edimg">رابط صورة (اختياري)<input type="text" id="edimg" dir="ltr" placeholder="https://..."></label>
+    <p class="muted" id="edextra" style="margin:0;font-size:.85rem"></p>
+    <p id="edmsg" class="muted" style="margin:0;min-height:1.2em"></p>
+    <div class="qactions"><button class="btn" id="edsave">حفظ</button><button class="btn ghost" id="eddel">حذف السؤال</button><button class="btn ghost" id="edclose">إلغاء</button></div>
+  </div>
+</div>
+
+<div class="modal" id="ghm" hidden role="dialog" aria-modal="true" aria-labelledby="ghtitle">
+  <div class="qcard authcard" style="width:min(560px,100%)">
+    <h2 id="ghtitle">إعدادات النشر</h2>
+    <p class="muted" style="margin:0">عشان تنشر التعديلات لكل اللاعبين، اللعبة تحتاج مفتاح من GitHub يسمح لها تكتب في مستودعك. المفتاح ينحفظ في هذا الجهاز بس، ومحد يقدر ينشر بدونه حتى لو عرف كلمة السر.</p>
+    <label class="f" for="ghrepo">المستودع<input type="text" id="ghrepo" dir="ltr" placeholder="assam44/A"></label>
+    <label class="f" for="ghtok">مفتاح GitHub<input type="password" id="ghtok" dir="ltr" placeholder="github_pat_..." autocomplete="off"></label>
+    <label class="f" for="pwn">تغيير كلمة سر المشرف (اختياري)<input type="password" id="pwn" dir="ltr" autocomplete="new-password"></label>
+    <p id="ghmsg" class="muted" style="margin:0;min-height:1.2em"></p>
+    <div class="qactions"><button class="btn" id="ghsave">حفظ</button><button class="btn ghost" id="ghclose">إغلاق</button></div>
   </div>
 </div>
 
@@ -535,7 +621,7 @@ const byId = Object.fromEntries(DATA.map(c => [c.id, c]));
 
 let used = loadUsed();
 function loadUsed(){ try { return new Set(JSON.parse(localStorage.getItem(LS_KEY) || "[]")); } catch(e){ return new Set(); } }
-function saveUsed(){ if (role === "viewer") return; try { localStorage.setItem(LS_KEY, JSON.stringify([...used])); } catch(e){} pushCloud(); }
+function saveUsed(){ if (role === "viewer") return; const un = document.getElementById("usedn"); if (un) un.textContent = nf.format(used.size); try { localStorage.setItem(LS_KEY, JSON.stringify([...used])); } catch(e){} pushCloud(); }
 
 let picks = {1:[], 2:[]}, active = 1, game = null, filterG = "الكل";
 const norm = t => String(t).toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[\u064B-\u0652ـ]/g, "").replace(/\s+/g, " ").trim();
@@ -544,12 +630,18 @@ let currentScreen = "welcome";
 function show(screen){
   currentScreen = screen;
   document.body.classList.toggle("playmode", screen === "play");
-  ["welcome","setup","mygames","play","end"].forEach(s => $(s).hidden = s !== screen);
+  ["welcome","setup","mygames","play","end","admin"].forEach(s => $(s).hidden = s !== screen);
   $("startbar").hidden = screen !== "setup" || role === "viewer";
   window.scrollTo(0,0);
 }
 
 /* welcome */
+function renderStats(){
+  const total = DATA.reduce((n,c) => n + c.questions.length, 0);
+  $("stats").innerHTML = `<div class="stat"><b>${nf.format(DATA.length)}</b><span>فئة</span></div>
+    <div class="stat"><b>${nf.format(total)}</b><span>سؤال</span></div>
+    <div class="stat"><b id="usedn">${nf.format(used.size)}</b><span>سؤال لعبته</span></div>`;
+}
 (function renderWelcome(){
   const ids = ["one_piece","ucl","demon_slayer","minecraft","world_cup","hotd","avatar","flags"];
   $("orbit").insertAdjacentHTML("beforeend", ids.map((id,i) => {
@@ -557,10 +649,7 @@ function show(screen){
     const x = 50 + r * Math.cos(a) - 9.5, y = 50 + r * Math.sin(a) - 9.5;
     return art(id, "ic").replace('style="', `style="left:${x}%;top:${y}%;`);
   }).join(""));
-  const total = DATA.reduce((n,c) => n + c.questions.length, 0);
-  $("stats").innerHTML = `<div class="stat"><b>${nf.format(DATA.length)}</b><span>فئة</span></div>
-    <div class="stat"><b>${nf.format(total)}</b><span>سؤال</span></div>
-    <div class="stat"><b>${nf.format(6)}</b><span>مستويات صعوبة</span></div>`;
+  renderStats();
 })();
 
 /* how many fresh games remain for a category (limited by its thinnest level) */
@@ -632,7 +721,7 @@ function pickQuestion(cat, level){
   if (!fresh.length){ idx.forEach(i => used.delete(qkey(cat, cat.questions[i]))); fresh = idx; }
   const i = fresh[Math.floor(Math.random() * fresh.length)];
   const Q = cat.questions[i];
-  return {key: qkey(cat, Q), q: Q.q, a: Q.a, f: Q.f, m: Q.m, h: Q.h, c: Q.c};
+  return {key: qkey(cat, Q), q: Q.q, a: Q.a, f: Q.f, m: Q.m, h: Q.h, c: Q.c, img: Q.img};
 }
 
 function startGame(){
@@ -754,7 +843,12 @@ function showTile(col, tile){
   $("qcat").innerHTML = art(col.id) + esc(catName(col.id));
   $("qpts").textContent = nf.format(tile.level * 100) + " نقطة";
   $("qtext").textContent = tile.q;
-  const media = $("qmedia"); media.innerHTML = ""; media.hidden = !(tile.f || tile.m || tile.c);
+  const media = $("qmedia"); media.innerHTML = ""; media.hidden = !(tile.f || tile.m || tile.c || tile.img);
+  if (tile.img){
+    media.innerHTML = '<img class="qimg" alt="صورة السؤال">';
+    const im = media.querySelector("img"); im.src = tile.img;
+    im.addEventListener("error", () => { media.hidden = true; }, {once: true});
+  }
   if (tile.c){
     const sh = "M50 4 92 18v38c0 30-20 50-42 60C28 106 8 86 8 56V18z", w = 84 / tile.c.length;
     media.innerHTML = `<div class="crestwrap"><svg class="crest" viewBox="0 0 100 122" aria-label="ألوان النادي"><defs><clipPath id="crestclip"><path d="${sh}"/></clipPath></defs>
@@ -1115,6 +1209,224 @@ $("agoogle").onclick = () => {
 };
 $("alogout").onclick = () => { if (fb) fb.auth.signOut().then(() => { amsg(""); toast("سجّلت خروج"); }); };
 initCloud();
+
+/* ================= admin: edit questions, publish custom.json to GitHub =================
+   The site's built-in questions stay in this file. custom.json (same folder) holds whole
+   replacement question lists for the categories the admin changed, plus the admin password hash.
+   The admin's unpublished changes live on the admin's device only (localStorage) until published. */
+const ADM_DRAFT = "tahaddi-admin-draft", ADM_PH = "tahaddi-admin-ph", ADM_OK = "tahaddi-admin-ok", ADM_GH = "tahaddi-admin-gh";
+const ORIG = Object.fromEntries(DATA.map(c => [c.id, c.questions]));
+let published = {cats: {}}, draft = null, admCat = DATA[0].id, admLv = 0;
+const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } };
+const lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+draft = lsGet(ADM_DRAFT, null);
+
+function applyQuestions(){
+  DATA.forEach(c => {
+    const d = draft && draft.cats[c.id], p = published.cats && published.cats[c.id];
+    c.questions = d || p || ORIG[c.id];
+  });
+  renderStats();
+  if (currentScreen === "setup") renderSetup();
+}
+async function loadCustom(){
+  try {
+    const r = await fetch("custom.json?t=" + Date.now(), {cache: "no-store"});
+    if (r.ok){ const j = await r.json(); if (j && j.cats) published = j; }
+  } catch(e){}
+  applyQuestions();
+}
+applyQuestions(); loadCustom();
+
+async function sha(t){
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("tahaddi-admin:" + t));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+const curHash = () => published.ph || lsGet(ADM_PH, null) || null;
+
+$("admbtn").onclick = () => {
+  if (lsGet(ADM_OK, null) && lsGet(ADM_OK, null) === curHash()) return openAdmin();
+  const first = !curHash();
+  $("pwtitle").textContent = first ? "اختر كلمة سر المشرف" : "دخول المشرف";
+  $("pwnote").textContent = first ? "هذي أول مرة. اختر كلمة سر قوية ولا تعطيها لأحد، وتنحفظ مع أول نشر للتعديلات." : "هذي اللوحة للمشرف بس.";
+  $("pw2l").hidden = !first; $("pw1").value = $("pw2").value = ""; $("pwmsg").textContent = "";
+  $("pwm").hidden = false; $("pw1").focus();
+};
+$("pwclose").onclick = () => $("pwm").hidden = true;
+$("pwok").onclick = async () => {
+  const p = $("pw1").value, first = !curHash();
+  if (first){
+    if (p.length < 6) return $("pwmsg").textContent = "خلّها ٦ حروف أو أرقام على الأقل";
+    if (p !== $("pw2").value) return $("pwmsg").textContent = "كلمتين السر مو متطابقة";
+    const h = await sha(p); lsSet(ADM_PH, h); lsSet(ADM_OK, h);
+  } else {
+    const h = await sha(p);
+    if (h !== curHash()) return $("pwmsg").textContent = "كلمة السر غلط";
+    lsSet(ADM_OK, h);
+  }
+  $("pwm").hidden = true; openAdmin();
+};
+$("pw1").onkeydown = $("pw2").onkeydown = e => { if (e.key === "Enter") $("pwok").click(); };
+
+const LV = [1,2,3,4,5,6];
+function openAdmin(){
+  $("admcat").innerHTML = [...DATA].sort((a,b) => (GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group)) || a.name.localeCompare(b.name, "ar"))
+    .map(c => `<option value="${c.id}">${esc(c.name)} (${nf.format(c.questions.length)})</option>`).join("");
+  $("admcat").value = admCat;
+  show("admin"); renderAdmin();
+}
+$("back3").onclick = () => show("welcome");
+$("admlock").onclick = () => { lsSet(ADM_OK, null); show("welcome"); toast("انقفلت اللوحة"); };
+$("admcat").onchange = e => { admCat = e.target.value; renderAdmin(); };
+$("admq").oninput = () => renderAdmin();
+function changedCats(){ return draft ? Object.keys(draft.cats) : []; }
+function renderAdmin(){
+  const ch = changedCats();
+  $("admstat").className = "admstat" + (ch.length ? " dirty" : "");
+  $("admstat").innerHTML = ch.length
+    ? `عندك تعديلات في ${nf.format(ch.length)} فئة ما انتشرت للحين (${ch.map(id => esc(catName(id))).join("، ")}). تشتغل على جهازك بس، اضغط «نشر التعديلات للجميع» عشان توصل لكل اللاعبين.`
+    : "كل التعديلات منشورة. أي تعديل تسويه ينحفظ على جهازك لين تنشره.";
+  $("admlv").innerHTML = [0, ...LV].map(l => `<button class="${admLv === l ? "on" : ""}" data-l="${l}">${l ? nf.format(l * 100) : "الكل"}</button>`).join("");
+  $("admlv").querySelectorAll("button").forEach(b => b.onclick = () => { admLv = +b.dataset.l; renderAdmin(); });
+  const term = norm($("admq").value);
+  const cats = term ? DATA : [byId[admCat]];
+  const rows = [];
+  cats.forEach(c => c.questions.forEach((q, i) => {
+    if (admLv && q.l !== admLv) return;
+    if (term && !norm(q.q + " " + q.a).includes(term)) return;
+    rows.push({c, q, i});
+  }));
+  rows.sort((x, y) => x.q.l - y.q.l);
+  $("admcount").textContent = term ? `${nf.format(rows.length)} نتيجة في كل الفئات` : `${nf.format(rows.length)} سؤال`;
+  const shown = rows.slice(0, 300);
+  $("admlist").innerHTML = shown.map((r, k) => `<button class="qrow" data-k="${k}"><span class="lv">${nf.format(r.q.l * 100)}</span>
+    <span class="tx"><b>${esc(r.q.q)}</b><span>${esc(r.q.a)}</span>${term ? `<small>${esc(r.c.name)}</small>` : ""}${r.q.f ? "<small>سؤال علم</small>" : r.q.m ? "<small>سؤال خريطة</small>" : r.q.c ? "<small>ألوان نادي</small>" : r.q.img ? "<small>فيه صورة</small>" : ""}</span></button>`).join("")
+    + (rows.length > shown.length ? `<p class="muted">يظهر أول ٣٠٠، استخدم البحث أو اختر مستوى.</p>` : "")
+    || `<p class="empty">ما فيه أسئلة هنا</p>`;
+  $("admlist").querySelectorAll(".qrow").forEach(b => b.onclick = () => { const r = shown[+b.dataset.k]; openEditor(r.c.id, r.i); });
+}
+
+let edTarget = null;
+function openEditor(catId, idx){
+  edTarget = {catId, idx};
+  const q = idx == null ? {l: admLv || 1, q: "", a: ""} : byId[catId].questions[idx];
+  $("edtitle").textContent = idx == null ? "سؤال جديد" : "تعديل سؤال";
+  $("edcat").innerHTML = $("admcat").innerHTML.replace(/ \([^)]*\)</g, "<"); $("edcat").value = catId;
+  $("edlv").innerHTML = LV.map(l => `<option value="${l}">${nf.format(l * 100)} نقطة</option>`).join(""); $("edlv").value = q.l;
+  $("edq").value = q.q; $("eda").value = q.a; $("edimg").value = q.img || "";
+  $("edextra").textContent = q.f ? "هذا سؤال علم، الصورة تبقى نفسها." : q.m ? "هذا سؤال خريطة، الخريطة تبقى نفسها." : q.c ? "هذا سؤال ألوان نادي، الألوان تبقى نفسها." : "";
+  $("eddel").hidden = idx == null; $("eddel").dataset.armed = ""; $("eddel").textContent = "حذف السؤال";
+  $("edmsg").textContent = ""; $("edm").hidden = false;
+}
+$("admadd").onclick = () => openEditor(admCat, null);
+$("edclose").onclick = () => $("edm").hidden = true;
+function setCat(id, list){
+  draft = draft || {cats: {}};
+  draft.cats[id] = list;
+  lsSet(ADM_DRAFT, draft);
+  applyQuestions(); openAdmin();
+}
+$("edsave").onclick = () => {
+  const qq = $("edq").value.trim(), aa = $("eda").value.trim(), img = $("edimg").value.trim();
+  if (!qq || !aa) return $("edmsg").textContent = "اكتب السؤال والجواب";
+  if (img && !/^https:\/\//.test(img)) return $("edmsg").textContent = "رابط الصورة لازم يبدأ بـ https://";
+  const {catId, idx} = edTarget, to = $("edcat").value, lv = +$("edlv").value;
+  const base = idx == null ? {} : {...byId[catId].questions[idx]};
+  const nq = {...base, l: lv, q: qq, a: aa}; if (img) nq.img = img; else delete nq.img;
+  if (to === catId){
+    const list = [...byId[catId].questions];
+    if (idx == null) list.push(nq); else list[idx] = nq;
+    setCat(catId, list);
+  } else {
+    if (idx != null) { const from = byId[catId].questions.filter((_, i) => i !== idx); draft = draft || {cats: {}}; draft.cats[catId] = from; }
+    setCat(to, [...byId[to].questions, nq]);
+  }
+  $("edm").hidden = true; toast(idx == null ? "انضاف السؤال" : "انحفظ التعديل");
+};
+$("eddel").onclick = () => {
+  const b = $("eddel");
+  if (!b.dataset.armed){ b.dataset.armed = "1"; b.textContent = "اضغط مرة ثانية للتأكيد"; return; }
+  const {catId, idx} = edTarget;
+  const lv = byId[catId].questions[idx].l, left = byId[catId].questions.filter(q => q.l === lv).length - 1;
+  setCat(catId, byId[catId].questions.filter((_, i) => i !== idx));
+  $("edm").hidden = true; toast(left < 1 ? "انحذف، وانتبه: ما بقى أسئلة بهذا المستوى في الفئة" : "انحذف السؤال");
+};
+$("admundo").onclick = () => {
+  const b = $("admundo");
+  if (!changedCats().length) return toast("ما فيه تعديلات غير منشورة");
+  if (!b.dataset.armed){ b.dataset.armed = "1"; b.textContent = "اضغط مرة ثانية للتأكيد"; setTimeout(() => { b.dataset.armed = ""; b.textContent = "إلغاء التعديلات غير المنشورة"; }, 3000); return; }
+  draft = null; lsSet(ADM_DRAFT, null); b.dataset.armed = ""; b.textContent = "إلغاء التعديلات غير المنشورة";
+  applyQuestions(); openAdmin(); toast("رجعت الأسئلة مثل آخر نشر");
+};
+function customFile(){
+  const cats = {...(published.cats || {})};
+  if (draft) Object.assign(cats, draft.cats);
+  /* drop categories that are back to the built-in list */
+  Object.keys(cats).forEach(id => { if (JSON.stringify(cats[id]) === JSON.stringify(ORIG[id])) delete cats[id]; });
+  return {v: 1, ph: lsGet(ADM_PH, null) || published.ph || null, updated: new Date().toISOString(), cats};
+}
+$("admdl").onclick = () => {
+  const blob = new Blob([JSON.stringify(customFile())], {type: "application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "custom.json"; a.click();
+  toast("ارفع ملف custom.json في المستودع بنفس الاسم");
+};
+function defaultRepo(){
+  const h = location.hostname.match(/^([^.]+)\.github\.io$/), seg = location.pathname.split("/").filter(Boolean)[0];
+  return h ? h[1] + "/" + (seg && !seg.includes(".") ? seg : h[1] + ".github.io") : "";
+}
+$("admset").onclick = () => {
+  const gh = lsGet(ADM_GH, {});
+  $("ghrepo").value = gh.repo || defaultRepo(); $("ghtok").value = gh.token || ""; $("pwn").value = ""; $("ghmsg").textContent = "";
+  $("ghm").hidden = false;
+};
+$("ghclose").onclick = () => $("ghm").hidden = true;
+$("ghsave").onclick = async () => {
+  const repo = $("ghrepo").value.trim().replace(/^https?:\/\/github\.com\//, "").replace(/\/$/, ""), token = $("ghtok").value.trim();
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return $("ghmsg").textContent = "اكتب المستودع كذا: اسمك/اسم المستودع";
+  lsSet(ADM_GH, {repo, token});
+  const np = $("pwn").value;
+  if (np){
+    if (np.length < 6) return $("ghmsg").textContent = "كلمة السر الجديدة لازم ٦ حروف على الأقل";
+    const h = await sha(np); lsSet(ADM_PH, h); lsSet(ADM_OK, h);
+    draft = draft || {cats: {}}; lsSet(ADM_DRAFT, draft);
+  }
+  $("ghm").hidden = true; toast(np ? "انحفظ، كلمة السر الجديدة تشتغل بعد النشر" : "انحفظت الإعدادات"); renderAdmin();
+};
+function b64(str){
+  const bytes = new TextEncoder().encode(str); let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+$("admpub").onclick = async () => {
+  const gh = lsGet(ADM_GH, {});
+  if (!gh.token || !gh.repo){ toast("حط مفتاح GitHub أول"); return $("admset").click(); }
+  const btn = $("admpub"); btn.disabled = true; btn.textContent = "جاري النشر…";
+  const url = `https://api.github.com/repos/${gh.repo}/contents/custom.json`;
+  const H = {"Authorization": "Bearer " + gh.token, "Accept": "application/vnd.github+json"};
+  try {
+    let shaOld;
+    const g = await fetch(url + "?t=" + Date.now(), {headers: H, cache: "no-store"});
+    if (g.status === 401) throw new Error("المفتاح غلط أو انتهى، سوّ مفتاح جديد");
+    if (g.status === 404 && !(await fetch(`https://api.github.com/repos/${gh.repo}`, {headers: H})).ok) throw new Error("ما لقيت المستودع، أو المفتاح ما عنده صلاحية عليه");
+    if (g.ok) shaOld = (await g.json()).sha;
+    const file = customFile();
+    const p = await fetch(url, {method: "PUT", headers: {...H, "Content-Type": "application/json"},
+      body: JSON.stringify({message: "تعديل الأسئلة من لوحة المشرف", content: b64(JSON.stringify(file)), sha: shaOld})});
+    if (p.status === 403 || p.status === 404) throw new Error("المفتاح ما عنده صلاحية الكتابة (Contents: Read and write)");
+    if (!p.ok) throw new Error("ما ضبط النشر (" + p.status + ")");
+    published = file; draft = null; lsSet(ADM_DRAFT, null); lsSet(ADM_PH, null);
+    applyQuestions(); openAdmin();
+    toast("انتشرت! توصل لكل اللاعبين خلال دقيقة أو دقيقتين");
+  } catch(e){
+    toast(e.message && /[\u0600-\u06FF]/.test(e.message) ? e.message : "ما قدرت أوصل لـ GitHub، تأكد من النت");
+  } finally { btn.disabled = false; btn.textContent = "نشر التعديلات للجميع"; }
+};
+
+/* app install: offline cache + storage that is not cleared */
+const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+if (!standalone) $("installtip").hidden = false;
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch(e){}
 $("joinbtn").onclick = () => { $("joinbox").hidden = !$("joinbox").hidden; if (!$("joinbox").hidden) $("joincode").focus(); };
 $("joingo").onclick = joinRoom;
 $("joincode").addEventListener("keydown", e => { if (e.key === "Enter") joinRoom(); });
