@@ -128,6 +128,17 @@ svg.i{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .tttimer.low{background:#fee2e2;color:#dc2626}
 .ttmsg{min-height:1.5em;text-align:center;font-weight:900;margin:8px 0}
 .ttmsg.ok{color:var(--ok)}.ttmsg.no{color:#dc2626}
+.varbtn{width:auto!important;padding:0 12px!important;font-weight:900;font-size:.85rem;letter-spacing:.04em;background:#1d1b3a!important;color:#fff!important;border-color:#1d1b3a!important}
+.varlist{max-height:62vh;overflow:auto;display:grid;gap:8px;text-align:start;margin:10px 0}
+.vitem{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:start;color:var(--fg);width:100%}
+.vitem .vn{grid-row:span 3;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#1d1b3a;color:#fff;font-weight:900;font-size:.85rem}
+.vitem small{color:var(--muted);font-weight:700}
+.vitem b{font-weight:700;overflow-wrap:anywhere}
+.vitem span{color:var(--ok);font-weight:900;overflow-wrap:anywhere}
+.vitem em{font-style:normal;font-weight:900;font-size:.8rem}
+.vitem em.w1{color:#e2552f}.vitem em.w2{color:#0b8fd0}.vitem em.w0{color:var(--muted)}
+.vardec{width:100%;text-align:center;font-weight:900;margin:2px 0 6px}
+.award .btn.cur{outline:3px solid var(--gold);outline-offset:2px}
 .welcome-sub{color:var(--muted);font-size:clamp(1rem,2.6vw,1.2rem);margin:8px 0 22px;max-width:560px}
 .stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 14px;min-width:96px}
@@ -488,6 +499,7 @@ body.playmode .roombar{background:#fff;color:#1d1b3a}
   <div class="playbar">
     <button class="iconbtn" id="tomine" aria-label="ألعابي" title="ألعابي"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
     <div class="prog"><b id="progtxt"></b><i><i id="progbar"></i></i></div>
+<button class="iconbtn varbtn" id="var" aria-label="مراجعة الأسئلة (VAR)" title="مراجعة الأسئلة">VAR</button>
     <button class="iconbtn" id="quit" aria-label="لعبة جديدة" title="لعبة جديدة"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   </div>
   <div class="score" id="score"></div>
@@ -499,6 +511,7 @@ body.playmode .roombar{background:#fff;color:#1d1b3a}
   <div class="playbar">
     <button class="iconbtn" id="tomine3" aria-label="ألعابي" title="ألعابي"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
     <div class="prog"><b id="progtxt3"></b><i><i id="progbar3"></i></i></div>
+<button class="iconbtn varbtn" id="var3" aria-label="مراجعة الأسئلة (VAR)" title="مراجعة الأسئلة">VAR</button>
     <button class="iconbtn" id="quit3" aria-label="لعبة جديدة" title="لعبة جديدة"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   </div>
   <div class="score" id="score3"></div>
@@ -596,6 +609,15 @@ body.playmode .roombar{background:#fff;color:#1d1b3a}
     <div id="authin" hidden><p>مسجّل باسم <b id="aname" dir="ltr"></b>. الأسئلة اللي لعبتها وألعابك المحفوظة تنحفظ في حسابك وتطلع لك من أي جهاز.</p><button class="btn ghost" id="alogout">تسجيل خروج</button></div>
     <p id="amsg" class="muted"></p>
     <div class="qactions"><button class="btn ghost" id="aclose">إغلاق</button></div>
+  </div>
+</div>
+
+<div class="modal" id="varm" hidden role="dialog" aria-modal="true" aria-labelledby="vartitle">
+  <div class="qcard" style="width:min(640px,100%)">
+    <h2 id="vartitle" style="margin:0">VAR: الأسئلة اللي انلعبت</h2>
+    <p class="muted" style="margin:4px 0 0">اضغط على أي سؤال عشان تشوفه مع جوابه، وتقدر تعدّل القرار لو انحسب غلط.</p>
+    <div class="varlist" id="varlist"></div>
+    <div class="qactions"><button class="btn ghost" id="varclose">إغلاق</button></div>
   </div>
 </div>
 
@@ -925,6 +947,7 @@ function openTile(ci, r){
   sync();
 }
 function showTile(col, tile){
+  document.querySelector("#modal .timer").hidden = false;
   $("qcat").innerHTML = art(col.id) + esc(catName(col.id));
   $("qpts").textContent = tile.dl || (nf.format(tile.level * 100) + " نقطة");
   $("qtext").textContent = tile.q;
@@ -1000,12 +1023,14 @@ $("reveal").onclick = () => {
   $("award").querySelectorAll("button").forEach(b => b.onclick = () => award(+b.dataset.w));
   sync();
 };
-function closeModal(){ clearInterval(timer); $("modal").hidden = true; cur = null; sync(); }
+function closeModal(){ clearInterval(timer); $("modal").hidden = true; cur = null; varCur = null; sync(); }
 $("close").onclick = closeModal;
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("modal").hidden && role !== "viewer") closeModal(); });
 
 function award(w){
+  if (varCur) return varChange(w);
   if (game && game.mode === "threes") return threesAward(w);
+  (game.log = game.log || []).push({ci: cur.ci, r: cur.r});
   cur.tile.done = true; cur.tile.by = w;
   if (w) game.scores[w] += cur.tile.level * 100;
   game.turn = 3 - game.turn;
@@ -1301,6 +1326,72 @@ $("agoogle").onclick = () => {
 };
 $("alogout").onclick = () => { if (fb) fb.auth.signOut().then(() => { amsg(""); toast("سجّلت خروج"); }); };
 initCloud();
+
+/* ================= VAR ================= */
+let varCur = null;
+function varEntries(){
+  if (!game) return [];
+  if (game.mode === "threes") return (game.log || []).map((e, i) => ({i, cat: e.cat, q: e.q, a: e.a, by: e.by, lab: e.dl || "", tile: e}));
+  const seen = new Set(), out = [];
+  const push = (ci, r) => { const k = ci + ":" + r; if (seen.has(k)) return; const c = game.cols[ci], t = c && c.tiles[r]; if (!t || !t.done) return; seen.add(k);
+    out.push({i: out.length, ci, r, cat: c.id, q: t.q, a: t.a, by: t.by, lab: nf.format(t.level * 100) + " نقطة", tile: t}); };
+  (game.log || []).forEach(e => push(e.ci, e.r));
+  game.cols.forEach((c, ci) => c.tiles.forEach((t, r) => push(ci, r)));   /* older games without a log */
+  return out;
+}
+const whoName = w => w ? game.names[w] : "ما أحد";
+function openVar(){
+  const list = varEntries().slice().reverse();
+  $("varlist").innerHTML = list.length ? list.map(e => `<button class="vitem" data-i="${e.i}"><span class="vn">${nf.format(e.i + 1)}</span>
+    <small>${esc(catName(e.cat))} · ${esc(e.lab)}</small><b>${esc(e.q)}</b><span>${esc(e.a)}</span>
+    <em class="w${e.by}">${e.by ? "أخذه: " + esc(game.names[e.by]) : "ما أحد جاوب"}</em></button>`).join("")
+    : `<p class="empty">ما انلعب ولا سؤال للحين.</p>`;
+  $("varlist").querySelectorAll(".vitem").forEach(b => b.onclick = () => varShow(+b.dataset.i));
+  $("varm").hidden = false;
+}
+$("var").onclick = $("var3").onclick = openVar;
+$("varclose").onclick = () => $("varm").hidden = true;
+function varShow(i){
+  const e = varEntries().find(x => x.i === i);
+  if (!e) return;
+  $("varm").hidden = true;
+  clearInterval(timer); cur = null; varCur = e;
+  const tile = {...e.tile, dl: e.lab};
+  showTile({id: e.cat}, tile);
+  document.querySelector("#modal .timer").hidden = true;
+  $("ans").hidden = false; $("reveal").hidden = true; $("pause").hidden = true;
+  $("award").hidden = false;
+  const can = role !== "viewer";
+  $("award").innerHTML = `<div class="vardec">قرار الحكم: ${esc(whoName(e.by))}${can ? "، تبي تغيّره؟" : ""}</div>` + (can ?
+    `<button class="btn a1 ${e.by === 1 ? "cur" : ""}" data-w="1">${esc(game.names[1])}</button>` +
+    `<button class="btn a2 ${e.by === 2 ? "cur" : ""}" data-w="2">${esc(game.names[2])}</button>` +
+    `<button class="btn ghost ${e.by === 0 ? "cur" : ""}" data-w="0">ما أحد جاوب</button>` : "");
+  $("award").querySelectorAll("button").forEach(b => b.onclick = () => award(+b.dataset.w));
+}
+function replay3(){
+  game.tiles.forEach(t => { t.owner = 0; t.lock = 0; });
+  game.tri = {1: 0, 2: 0}; game.lines = [];
+  (game.log || []).forEach(e => { if (e.by && !game.tiles[e.ti].owner) claim3(e.ti, e.by); });
+  game.finished = game.tri[1] >= 3 || game.tri[2] >= 3 || game.tiles.every(t => t.owner);
+}
+function varChange(w){
+  const e = varCur;
+  if (!e || role === "viewer") return;
+  if (e.by === w){ closeModal(); return; }
+  if (game.mode === "threes"){
+    game.log[e.i].by = w; replay3();
+    saveGame(); closeModal(); renderThrees();
+    if (game.finished) setTimeout(() => { renderEnd2(); sync(); }, 300);
+  } else {
+    const t = game.cols[e.ci].tiles[e.r], pts = t.level * 100;
+    if (t.by) game.scores[t.by] -= pts;
+    if (w) game.scores[w] += pts;
+    t.by = w;
+    saveGame(); closeModal(); renderBoard();
+  }
+  toast("VAR: القرار صار لـ " + whoName(w));
+}
+
 /* ================= شدّاد: game modes =================
    classic = تحدي الفئات (6x6 board), threes = الثلاث ثلاثات (6x10 board, first to 3 triples),
    topten = توب تن (4 categories x 3 lists = 12 rounds). All of them use the same "used" set, so a
@@ -1443,6 +1534,7 @@ function openThree(ti){
   const q = pickQuestion(cat, level);
   const tile = {level, ...q, dl: ["سؤال سهل", "سؤال متوسط", "سؤال صعب: يكمّل ثلاثية"][d]};
   cur = {ti, tile, col: {id: cat.id}};
+  (game.log = game.log || []).push({ti, by: 0, ...tile, cat: cat.id});
   used.add(tile.key); saveUsed();
   showTile({id: cat.id}, tile);
   left = game.secs * 1000; paused = false; runTimer();
@@ -1450,6 +1542,7 @@ function openThree(ti){
 }
 function threesAward(w){
   const ti = cur.ti, made = w ? claim3(ti, w) : false;
+  const le = (game.log || []).filter(e => e.ti === ti).pop(); if (le) le.by = w;
   game.turn = 3 - game.turn;
   if (game.tri[1] >= 3 || game.tri[2] >= 3 || game.tiles.every(t => t.owner)) game.finished = true;
   saveGame(); closeModal(); renderThrees();
