@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تحدي الفئات | لعبة أسئلة ومسابقات بين فريقين</title>
-<meta name="description" content="تحدي الفئات: لعبة أسئلة ومسابقات بين فريقين. كل فريق يختار ٣ فئات من الأنمي (ون بيس، ناروتو، هجوم العمالقة) وكرة القدم (دوري الأبطال، كأس العالم) والدين والجغرافيا والأعلام، مع عداد وقت ونقاط من ١٠٠ إلى ٦٠٠.">
-<meta name="keywords" content="تحدي الفئات, لعبة أسئلة, مسابقات, سين جيم, أسئلة أنمي, أسئلة كورة, لعبة فريقين, أسئلة دينية, أعلام دول">
-<meta property="og:title" content="تحدي الفئات | لعبة أسئلة بين فريقين">
+<title>شدّاد | لعبة أسئلة ومسابقات بين فريقين</title>
+<meta name="description" content="شدّاد: ثلاث ألعاب أسئلة بين فريقين: تحدي الفئات، الثلاث ثلاثات، وتوب تن. لعبة أسئلة ومسابقات بين فريقين. كل فريق يختار ٣ فئات من الأنمي (ون بيس، ناروتو، هجوم العمالقة) وكرة القدم (دوري الأبطال، كأس العالم) والدين والجغرافيا والأعلام، مع عداد وقت ونقاط من ١٠٠ إلى ٦٠٠.">
+<meta name="keywords" content="شداد, شدّاد, توب تن, الثلاث ثلاثات, تحدي الفئات, لعبة أسئلة, مسابقات, سين جيم, أسئلة أنمي, أسئلة كورة, لعبة فريقين, أسئلة دينية, أعلام دول">
+<meta property="og:title" content="شدّاد | لعبة أسئلة بين فريقين">
 <meta property="og:description" content="اختاروا فئاتكم وتحدوا بعض: أنمي، كورة، دين، جغرافيا وأعلام. أكثر من ١٢٠٠ سؤال متدرج الصعوبة.">
 <meta property="og:type" content="website">
 <meta name="robots" content="index, follow">
@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#8b6cff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="تحدي الفئات">
+<meta name="apple-mobile-web-app-title" content="شدّاد">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:search" content="لعبة أسئلة ومسابقات لفريقين على طريقة جيوباردي: كل فريق يختار ثلاث فئات، ثم يتناوبون على لوحة أسئلة من ١٠٠ إلى ٦٠٠ نقطة مع عداد وقت. فئات في الأنمي وكرة القدم والدين والجغرافيا والمسلسلات والمعلومات العامة. تصميم داكن بألوان برتقالية وزرقاء وبطاقات بأيقونات.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/arabic-500.css">
@@ -66,6 +66,68 @@ svg.i{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stro
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.orbit .ring,.orbit .ic{animation:none}}
 .welcome-title{font-size:clamp(2.4rem,9vw,4.4rem);font-weight:900;margin:6px 0 0;line-height:1.15;background:linear-gradient(90deg,var(--t1),var(--accent),var(--t2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{font-size:clamp(4.6rem,22vw,9rem);font-weight:900;line-height:1.05;margin:0;padding:0 .1em;
+  background:linear-gradient(100deg,var(--t1) 0%,#ff4f8b 30%,var(--accent) 62%,var(--t2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 12px 26px rgba(139,108,255,.38));animation:logoin .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes logoin{from{transform:scale(.6) translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.logo-bar{display:flex;align-items:center;gap:10px;justify-content:center;margin:2px 0 4px;color:var(--accent);font-weight:900;font-size:.85rem;letter-spacing:.02em}
+.logo-bar::before,.logo-bar::after{content:"";height:3px;width:clamp(40px,14vw,90px);border-radius:3px;background:linear-gradient(90deg,transparent,var(--accent))}
+.logo-bar::after{transform:scaleX(-1)}
+.logo-bar i{width:10px;height:10px;transform:rotate(45deg);background:var(--gold);border-radius:2px;box-shadow:0 0 12px var(--gold)}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:860px;margin:6px 0 14px}
+.mode{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:start;border:0;border-radius:24px;padding:18px 18px 16px;color:#fff;
+  background:linear-gradient(150deg,var(--c),var(--c2));box-shadow:0 18px 34px -18px var(--c);position:relative;overflow:hidden;transition:transform .15s}
+.mode:hover{transform:translateY(-3px)} .mode:active{transform:scale(.98)}
+.mode svg{width:44px;height:44px;padding:9px;border-radius:14px;background:rgba(255,255,255,.2);stroke:#fff}
+.mode b{font-size:1.35rem;font-weight:900} .mode span{font-size:.86rem;opacity:.92;line-height:1.5}
+.mode em{position:absolute;inset-inline-end:14px;top:14px;font-style:normal;font-size:.72rem;font-weight:900;background:rgba(255,255,255,.25);padding:2px 10px;border-radius:99px}
+@media (max-width:680px){.modes{grid-template-columns:1fr}.mode{flex-direction:row;align-items:center;padding:14px}.mode div{display:flex;flex-direction:column}}
+/* الثلاث ثلاثات */
+.t3wrap{display:grid;gap:6px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.t3wrap.wide{grid-template-columns:minmax(84px,.9fr) repeat(10,minmax(0,1fr))}
+.t3head{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:12px;padding:6px 2px;color:#fff;font-weight:900;font-size:clamp(.6rem,1.6vw,.78rem);text-align:center;line-height:1.2;background:linear-gradient(150deg,var(--c),var(--c2))}
+.t3head svg{width:22px;height:22px;stroke:#fff}
+.wide .t3head{flex-direction:row;justify-content:flex-start;padding:4px 8px;gap:6px}
+.t3{position:relative;border-radius:12px;border:2px solid color-mix(in srgb,var(--c) 35%,#fff);background:#fff;min-height:clamp(30px,calc((100dvh - 330px) / 10),58px);padding:0;
+  display:grid;place-items:center;font-weight:900;color:#fff;font-size:clamp(.7rem,2vw,1rem);transition:transform .12s}
+.wide .t3{min-height:clamp(34px,calc((100dvh - 250px) / 6),70px)}
+.t3:not(:disabled):hover{transform:scale(1.06);background:color-mix(in srgb,var(--c) 14%,#fff)}
+.t3.o1{background:linear-gradient(145deg,var(--t1),#e2552f);border-color:#e2552f} .t3.o2{background:linear-gradient(145deg,var(--t2),#0b8fd0);border-color:#0b8fd0}
+.t3.lk{box-shadow:0 0 0 3px var(--gold),0 0 16px var(--gold)}
+.t3.lk::after{content:"★";position:absolute;font-size:.9em;color:#fff8d6;text-shadow:0 0 6px #7a5200}
+.t3.h1::before,.t3.h2::before{content:"";position:absolute;top:4px;inset-inline-start:4px;width:8px;height:8px;border-radius:50%}
+.t3.h1::before{background:#f59e0b} .t3.h2::before{background:#ef4444;box-shadow:0 0 8px #ef4444}
+.t3legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:10px}
+.t3legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px;vertical-align:middle}
+/* توب تن */
+.tt{max-width:820px;margin:0 auto}
+.tthead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.tthead .art{width:44px;height:44px;flex:none;padding:9px}
+.tthead small{display:block;color:var(--muted);font-weight:700}
+.tthead h2{margin:0;font-size:clamp(1.15rem,4.2vw,1.7rem);font-weight:900;line-height:1.3}
+.ttslots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+@media (max-width:620px){.ttslots{grid-template-columns:1fr}}
+.tslot{display:flex;align-items:center;gap:10px;min-height:46px;border-radius:14px;background:#fff;border:2px dashed #d9d6ee;padding:6px 10px;font-weight:900;text-align:start;color:var(--fg);width:100%}
+.tslot .n{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#efedf9;color:var(--accent);font-size:.9rem}
+.tslot .tx{flex:1;min-width:0;overflow-wrap:anywhere}
+.tslot.f1{border:2px solid #e2552f;background:#fff1ec}.tslot.f1 .n{background:var(--t1);color:#fff}
+.tslot.f2{border:2px solid #0b8fd0;background:#eaf7ff}.tslot.f2 .n{background:var(--t2);color:#fff}
+.tslot.rv{border-style:solid;background:#f4f3fa;color:#8d8aa8;font-weight:700}
+.tslot.peek .tx{opacity:.38;font-weight:700}
+.tslot.new{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:none}}
+.ttbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ttbar input{flex:1 1 200px;min-width:0;border-radius:14px;border:2px solid var(--line);padding:12px 14px;font:inherit;font-weight:700;background:#fff;color:var(--fg)}
+.ttbar .btn{padding:11px 18px}
+.strikes{display:inline-flex;gap:3px;margin-inline-start:6px;vertical-align:middle}
+.strikes i{width:16px;height:16px;border-radius:5px;background:#ebe9f5;display:grid;place-items:center;font-style:normal;font-size:.7rem;color:#fff}
+.strikes i.on{background:#ef4444}
+.ttturn{text-align:center;font-weight:900;margin:6px 0 10px;font-size:1.05rem}
+.ttturn .t1{color:#e2552f}.ttturn .t2{color:#0b8fd0}
+.tttimer{display:inline-block;min-width:48px;text-align:center;font-weight:900;padding:4px 10px;border-radius:99px;background:#efedf9;color:var(--accent);margin-inline-start:8px}
+.tttimer.low{background:#fee2e2;color:#dc2626}
+.ttmsg{min-height:1.5em;text-align:center;font-weight:900;margin:8px 0}
+.ttmsg.ok{color:var(--ok)}.ttmsg.no{color:#dc2626}
 .welcome-sub{color:var(--muted);font-size:clamp(1rem,2.6vw,1.2rem);margin:8px 0 22px;max-width:560px}
 .stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 14px;min-width:96px}
@@ -350,27 +412,24 @@ body.playmode .roombar{background:#fff;color:#1d1b3a}
 
 <section id="welcome">
   <div class="orbit" id="orbit" aria-hidden="true"><div class="ring"></div><div class="core">؟</div></div>
-  <h1 class="welcome-title">تحدي الفئات</h1>
-  <p class="welcome-sub">فريقين، ست فئات، ستة وثلاثين سؤال تصعب كل ما زادت النقاط. مين يعرف أكثر؟</p>
+  <h1 class="logo">شدّاد</h1>
+  <div class="logo-bar"><i></i></div>
+  <p class="welcome-sub">ثلاث ألعاب، فريقين، وأكثر من ٤٠ فئة. اختاروا وش تلعبون، ومين يشد حيله أكثر؟</p>
+  <div class="modes" id="modes"></div>
   <div class="stats" id="stats"></div>
-  <div class="welcome-actions"><button class="btn big" id="go">يلا نبدأ</button><button class="btn ghost big" id="mine">ألعابي</button></div>
+  <div class="welcome-actions"><button class="btn ghost big" id="mine">ألعابي</button></div>
   <div class="room-actions"><button class="btn ghost" id="mkroom">إنشاء غرفة</button><button class="btn ghost" id="joinbtn">دخول غرفة بكود</button></div>
   <div class="room-actions"><button class="btn ghost" id="savebtn">حفظ تقدّمي</button><button class="btn ghost" id="loadbtn">استرجاع تقدّمي</button></div>
   <div class="installtip" id="installtip" hidden>نصيحة: ثبّت اللعبة كتطبيق عشان ما ينمسح تقدّمك. في سفاري اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»، وافتحها بعدها من الأيقونة دايماً.</div>
   <div class="acct"><button class="btn ghost" id="loginbtn" hidden>تسجيل الدخول لحفظ تقدّمك</button></div>
   <button class="link admlink" id="admbtn">دخول المشرف</button>
   <div class="joinbox" id="joinbox" hidden><input id="joincode" maxlength="6" placeholder="الكود" autocomplete="off" autocapitalize="characters" aria-label="كود الغرفة"><button class="btn" id="joingo">دخول</button><p id="joinmsg"></p></div>
-  <div class="steps">
-    <div class="step"><i>١</i><b>اختاروا الفئات</b><span>كل فريق ياخذ ٣ فئات من القائمة.</span></div>
-    <div class="step"><i>٢</i><b>تناوبوا على الأسئلة</b><span>من ١٠٠ إلى ٦٠٠ نقطة، والعداد شغال.</span></div>
-    <div class="step"><i>٣</i><b>اجمعوا النقاط</b><span>اللي يجاوب صح ياخذ النقاط، والأعلى يفوز.</span></div>
-  </div>
 </section>
 
 <section id="setup" hidden>
   <div class="topbar">
     <button class="iconbtn" id="back" aria-label="رجوع للبداية"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    <h1>اختيار الفئات</h1>
+    <h1 id="setuptitle">اختيار الفئات</h1>
   </div>
 
   <div class="panel">
@@ -434,6 +493,27 @@ body.playmode .roombar{background:#fff;color:#1d1b3a}
   <div class="score" id="score"></div>
   <div class="board" id="board"></div>
   <div class="play-actions"><span class="saved">اللعبة تنحفظ تلقائياً في «ألعابي»</span></div>
+</section>
+
+<section id="threes" hidden>
+  <div class="playbar">
+    <button class="iconbtn" id="tomine3" aria-label="ألعابي" title="ألعابي"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
+    <div class="prog"><b id="progtxt3"></b><i><i id="progbar3"></i></i></div>
+    <button class="iconbtn" id="quit3" aria-label="لعبة جديدة" title="لعبة جديدة"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  </div>
+  <div class="score" id="score3"></div>
+  <div id="t3grid"></div>
+  <div class="t3legend"><span><i style="background:#f59e0b"></i>سؤال متوسط لكم</span><span><i style="background:#ef4444"></i>سؤال صعب: يكمّل لكم ثلاثية</span><span>★ ثلاثية محسوبة</span></div>
+</section>
+
+<section id="topten" hidden>
+  <div class="playbar">
+    <button class="iconbtn" id="tomineT" aria-label="ألعابي" title="ألعابي"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
+    <div class="prog"><b id="progtxtT"></b><i><i id="progbarT"></i></i></div>
+    <button class="iconbtn" id="quitT" aria-label="لعبة جديدة" title="لعبة جديدة"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  </div>
+  <div class="score" id="scoreT"></div>
+  <div class="tt" id="ttbox"></div>
 </section>
 
 <section id="end" class="end" hidden></section>
@@ -632,8 +712,8 @@ const norm = t => String(t).toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة
 let currentScreen = "welcome";
 function show(screen){
   currentScreen = screen;
-  document.body.classList.toggle("playmode", screen === "play");
-  ["welcome","setup","mygames","play","end","admin"].forEach(s => $(s).hidden = s !== screen);
+  document.body.classList.toggle("playmode", screen === "play" || screen === "threes" || screen === "topten");
+  ["welcome","setup","mygames","play","end","admin","threes","topten"].forEach(s => $(s).hidden = s !== screen);
   $("startbar").hidden = screen !== "setup" || role === "viewer";
   window.scrollTo(0,0);
 }
@@ -672,11 +752,13 @@ function renderSetup(){
   $("tabs").innerHTML = [1,2].map(t => `
     <button class="teamtab t${t} ${active === t ? "on" : ""}" data-t="${t}">
       <span class="tn"><span class="dot"></span>${esc(teamName(t))}<span class="now">يختار الحين</span></span>
-      <div class="slots">${[0,1,2].map(k => picks[t][k] ? art(picks[t][k], "slot full") : `<span class="slot"></span>`).join("")}</div>
+      <div class="slots">${[...Array(NPICK()).keys()].map(k => picks[t][k] ? art(picks[t][k], "slot full") : `<span class="slot"></span>`).join("")}</div>
     </button>`).join("");
   $("tabs").querySelectorAll("button").forEach(b => b.onclick = () => { if (role === "viewer") return toast("الليدر هو اللي يختار"); active = +b.dataset.t; renderSetup(); });
 
-  const groups = [...new Set(DATA.map(c => c.group))].sort((a,b) => {
+  $("setuptitle").textContent = "اختيار الفئات · " + MODES[mode].name;
+  const POOL = mode === "topten" ? DATA.filter(c => TT[c.id]) : DATA;
+  const groups = [...new Set(POOL.map(c => c.group))].sort((a,b) => {
     const ia = GROUP_ORDER.indexOf(a), ib = GROUP_ORDER.indexOf(b);
     return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
   });
@@ -684,12 +766,12 @@ function renderSetup(){
   $("chips").querySelectorAll("button").forEach(b => b.onclick = () => { filterG = b.dataset.g; renderSetup(); });
   const nq = norm($("q").value);
   const shown = c => (filterG === "الكل" || c.group === filterG) && (!nq || norm(c.name).includes(nq) || norm(c.group).includes(nq));
-  const html = groups.filter(g => DATA.some(c => c.group === g && shown(c))).map(g => `
+  const html = groups.filter(g => POOL.some(c => c.group === g && shown(c))).map(g => `
     <div class="group"><h3>${esc(g)}</h3><div class="cards">
-    ${DATA.filter(c => c.group === g && shown(c)).map(c => {
+    ${POOL.filter(c => c.group === g && shown(c)).map(c => {
       const own = picks[1].includes(c.id) ? 1 : picks[2].includes(c.id) ? 2 : 0;
-      const full = !own && picks[active].length >= 3;
-      const fg = freshGames(c);
+      const full = !own && picks[active].length >= NPICK();
+      const fg = freshFor(c);
       const [ic, col] = META[c.id] || ["sparkle", "#8b6cff"];
       return `<button class="card ${own ? "p" + own : ""}" data-id="${c.id}" ${full ? "disabled" : ""} style="--c:${col};--c2:${shade(col)}">
         <svg class="i bgi" viewBox="0 0 24 24">${ICONS[ic]}</svg><svg class="i fgi" viewBox="0 0 24 24">${ICONS[ic]}</svg>
@@ -704,16 +786,16 @@ function renderSetup(){
     const id = b.dataset.id;
     if (picks[1].includes(id)) picks[1] = picks[1].filter(x => x !== id);
     else if (picks[2].includes(id)) picks[2] = picks[2].filter(x => x !== id);
-    else if (picks[active].length < 3) {
+    else if (picks[active].length < NPICK()) {
       picks[active].push(id);
-      if (picks[active].length === 3 && picks[3 - active].length < 3) active = 3 - active;
+      if (picks[active].length === NPICK() && picks[3 - active].length < NPICK()) active = 3 - active;
     }
     renderSetup();
   });
-  const ready = picks[1].length === 3 && picks[2].length === 3;
+  const ready = picks[1].length === NPICK() && picks[2].length === NPICK();
   $("start").disabled = !ready;
   $("hint").textContent = ready ? "جاهزين! اضغطوا ابدأ اللعب." :
-    `دور ${teamName(active)}: اختاروا ${nf.format(3 - picks[active].length)} ${3 - picks[active].length === 1 ? "فئة" : "فئات"}. اضغط على الفئة مرة ثانية لإلغائها.`;
+    `دور ${teamName(active)}: اختاروا ${nf.format(NPICK() - picks[active].length)} ${NPICK() - picks[active].length === 1 ? "فئة" : "فئات"}. اضغط على الفئة مرة ثانية لإلغائها.`;
   sync();
 }
 
@@ -729,7 +811,7 @@ function pickQuestion(cat, level){
 
 function startGame(){
   const ids = [...picks[1], ...picks[2]];
-  game = {
+  game = {mode: "classic",
     names: {1: teamName(1), 2: teamName(2)},
     secs: +$("secs").value,
     cols: ids.map((id, i) => ({id, owner: i < 3 ? 1 : 2, tiles: [1,2,3,4,5,6].map(l => ({level: l, ...pickQuestion(byId[id], l), done: false, by: 0}))})),
@@ -844,7 +926,7 @@ function openTile(ci, r){
 }
 function showTile(col, tile){
   $("qcat").innerHTML = art(col.id) + esc(catName(col.id));
-  $("qpts").textContent = nf.format(tile.level * 100) + " نقطة";
+  $("qpts").textContent = tile.dl || (nf.format(tile.level * 100) + " نقطة");
   $("qtext").textContent = tile.q;
   const media = $("qmedia"); media.innerHTML = ""; media.hidden = !(tile.f || tile.m || tile.c || tile.img);
   if (tile.img){
@@ -923,6 +1005,7 @@ $("close").onclick = closeModal;
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("modal").hidden && role !== "viewer") closeModal(); });
 
 function award(w){
+  if (game && game.mode === "threes") return threesAward(w);
   cur.tile.done = true; cur.tile.by = w;
   if (w) game.scores[w] += cur.tile.level * 100;
   game.turn = 3 - game.turn;
@@ -937,6 +1020,7 @@ function finish(){
   renderEnd(); sync();
 }
 function renderEnd(){
+  if (game.mode === "threes" || game.mode === "topten") return renderEnd2();
   const [a, b] = [game.scores[1], game.scores[2]];
   const msg = a === b ? "تعادل!" : "الفائز: " + game.names[a > b ? 1 : 2];
   if (currentScreen !== "end") show("end");
@@ -949,11 +1033,11 @@ function renderEnd(){
 }
 
 function newGame(){
-  picks = {1:[], 2:[]}; active = 1; game = null;
+  picks = {1:[], 2:[]}; active = 1; game = null; clearInterval(ttTimer);
   show("setup");
   renderSetup();
 }
-$("go").onclick = () => { show("setup"); renderSetup(); };
+
 $("back").onclick = () => show("welcome");
 $("back2").onclick = () => show("welcome");
 $("mine").onclick = $("tomine").onclick = () => { show("mygames"); renderMine(); };
@@ -973,19 +1057,21 @@ function renderMine(){
   const list = loadGames();
   const fmt = new Intl.DateTimeFormat("ar-EG", {dateStyle: "medium", timeStyle: "short"});
   $("glist").innerHTML = list.length ? list.map(g => {
-    const done = g.cols.reduce((n, c) => n + c.tiles.filter(t => t.done).length, 0);
-    const a = g.scores[1], b = g.scores[2];
-    const status = g.finished ? (a === b ? "انتهت بالتعادل" : "انتهت، الفائز: " + g.names[a > b ? 1 : 2]) : `جارية، ${nf.format(done)} من ${nf.format(36)} سؤال`;
+    const gm = g.mode || "classic", sum = gameSummary(g);
+    const a = sum.a, b = sum.b, done = sum.done;
+    const status = MODES[gm].name + "، " + (g.finished ? (sum.win ? "الفائز: " + g.names[sum.win] : "انتهت بالتعادل") : `جارية، ${done}`);
     return `<div class="gcard ${g.finished ? "fin" : "live"}">
       <div class="gtop"><span class="gstat">${esc(status)}</span><small>${esc(fmt.format(new Date(g.updated || g.id)))}</small></div>
       <div class="gscore"><span class="a">${esc(g.names[1])} <b>${nf.format(a)}</b></span><span class="b"><b>${nf.format(b)}</b> ${esc(g.names[2])}</span></div>
-      <div class="gcats">${g.cols.map(c => art(c.id)).join("")}</div>
+      <div class="gcats">${(g.cols ? g.cols.map(c => c.id) : g.cats).map(id => art(id)).join("")}</div>
       <div class="gact"><button class="btn" data-open="${g.id}">${g.finished ? "عرض اللوحة" : "كمّل اللعبة"}</button><button class="btn ghost" data-del="${g.id}">حذف</button></div>
     </div>`;
   }).join("") : `<div class="mapload">ما عندك ألعاب محفوظة للحين. أي لعبة تبدونها تنحفظ هنا تلقائياً.</div>`;
   $("glist").querySelectorAll("[data-open]").forEach(btn => btn.onclick = () => {
     game = loadGames().find(g => String(g.id) === btn.dataset.open);
     if (!game) return renderMine();
+    mode = game.mode || "classic";
+    if (mode !== "classic"){ openModeGame(); return; }
     show("play"); renderBoard();
     if (game.cols.some(c => c.tiles.some(t => t.m && !t.done))) loadWorld().catch(() => {});
   });
@@ -995,7 +1081,7 @@ function renderMine(){
   });
 }
 $("quit").onclick = newGame;
-$("start").onclick = startGame;
+$("start").onclick = () => mode === "threes" ? startThrees() : mode === "topten" ? startTT() : startGame();
 $("secs").onchange = () => sync();
 
 /* ---------- rooms: the leader hosts, friends watch (peer-to-peer via PeerJS) ---------- */
@@ -1016,8 +1102,8 @@ function loadPeer(){
 }
 function snapshot(){
   const scr = currentScreen === "welcome" ? "setup" : currentScreen === "mygames" ? (game && !game.finished ? "play" : "setup") : currentScreen;
-  return {screen: scr, names: {1: teamName(1), 2: teamName(2)}, secs: $("secs").value, picks, active, game,
-    modal: cur ? {ci: cur.ci, r: cur.r, revealed: !!cur.revealed, paused, left: paused ? left : Math.max(0, endAt - Date.now())} : null};
+  return {screen: currentScreen === "mygames" && game && !game.finished ? MODE_SCREEN[game.mode || "classic"] : scr, mode, names: {1: teamName(1), 2: teamName(2)}, secs: $("secs").value, picks, active, game,
+    modal: cur ? {ci: cur.ci, r: cur.r, ti: cur.ti, tile: cur.ti != null ? cur.tile : null, revealed: !!cur.revealed, paused, left: paused ? left : Math.max(0, endAt - Date.now())} : null};
 }
 function sync(){
   if (role !== "host" || !conns.length) return;
@@ -1027,13 +1113,16 @@ function sync(){
 function applySnap(sn){
   if (!sn || !sn.screen) return;
   $("n1").value = sn.names[1]; $("n2").value = sn.names[2]; $("secs").value = sn.secs;
-  picks = sn.picks; active = sn.active; game = sn.game;
+  picks = sn.picks; active = sn.active; game = sn.game; mode = sn.mode || "classic";
   if (currentScreen !== sn.screen) show(sn.screen);
   if (sn.screen === "setup") renderSetup();
+  else if (sn.screen === "threes" && game) renderThrees();
+  else if (sn.screen === "topten" && game) renderTT();
   else if (sn.screen === "play" && game) renderBoard();
   else if (sn.screen === "end" && game) renderEnd();
-  if (sn.modal && game && sn.screen === "play"){
-    const col = game.cols[sn.modal.ci], tile = col.tiles[sn.modal.r];
+  if (sn.modal && game && (sn.screen === "play" || sn.screen === "threes")){
+    const three = sn.screen === "threes";
+    const col = three ? {id: game.cats[game.tiles[sn.modal.ti].c]} : game.cols[sn.modal.ci], tile = three ? sn.modal.tile : col.tiles[sn.modal.r];
     if (!cur || cur.tile.key !== tile.key || $("modal").hidden){ cur = {col, tile, ci: sn.modal.ci, r: sn.modal.r}; showTile(col, tile); }
     cur.col = col; cur.tile = tile;
     $("ans").hidden = !sn.modal.revealed;
@@ -1212,6 +1301,288 @@ $("agoogle").onclick = () => {
 };
 $("alogout").onclick = () => { if (fb) fb.auth.signOut().then(() => { amsg(""); toast("سجّلت خروج"); }); };
 initCloud();
+/* ================= شدّاد: game modes =================
+   classic = تحدي الفئات (6x6 board), threes = الثلاث ثلاثات (6x10 board, first to 3 triples),
+   topten = توب تن (4 categories x 3 lists = 12 rounds). All of them use the same "used" set, so a
+   question or list played in any mode counts as played everywhere and survives backups/cloud sync. */
+const TT = {"anime_aam":[["أشهر أنميات الرياضة",0,["كابتن ماجد/كابتن تسوباسا","سلام دنك","هايكيو","كوروكو/سلة كوروكو","بلو لوك","أيشيلد 21/أيشيلد","أمير التنس","هاجيمي نو إيبو/إيبو","يوري أون آيس","دايموند نو إيس/الماسة"]],["محاربو الساياجين في دراغون بول",0,["غوكو","فيجيتا","غوهان","غوتين","ترانكس","برولي","راديتز","نابا","باردوك","كيل/كولي"]],["شخصيات المحقق كونان",0,["كونان/شينتشي","ران","كوغورو","أغاسا","هايبارا/آي","أيومي","جينتا","ميتسوهيكو","هيجي","سونوكو"]],["بوكيمونات البداية في الجيل الأول وتطوراتها مع بيكاتشو",0,["بلباسور","أيفيسور","فينوسور","تشارمندر","تشارميليون","تشاريزارد","سكوترل","وارتورتل","بلاستويز","بيكاتشو"]],["طلاب الفصل 1-A في ماي هيرو أكاديميا",0,["ديكو/ميدوريا/إيزوكو","باكوغو","تودوروكي","أوراراكا","إيدا","كيريشيما","تسويو/فروبي","ياوموموزو/موموو","كامينار/دينكي","توكويامي"]],["شخصيات جوجوتسو كايسن",0,["يوجي","ميغومي","نوبارا","غوجو","سوكونا","ماكي","إينوماكي","باندا","نانامي","توجي"]],["شخصيات هنتر × هنتر",0,["غون","كيلوا","كورابيكا","ليوريو","هيسوكا","كرولو","نيترو","ميرويم","جينغ","إيلومي"]],["أبطال وأشرار ون بنش مان",0,["سايتاما","جينوس","تاتسوماكي","فوبوكي","بانغ","كينغ","غارو","بوروس","الراكب بلا ترخيص/مومين","سونيك"]],["شخصيات سباي إكس فاميلي",0,["لويد/تويلايت","يور","آنيا","بوند","داميان","بيكي","فرانكي","يوري","هاندلر/سيلفيا","هندرسون"]]],"one_piece":[["أعضاء طاقم قبعة القش العشرة",0,["لوفي/مونكي دي لوفي","زورو/رورونوا زورو","نامي","أوسوب","سانجي","تشوبر/توني توني تشوبر","روبن/نيكو روبن","فرانكي","بروك","جينبي"]],["من كانوا من أمراء البحر السبعة (شيتشيبوكاي)",0,["ميهوك","كروكودايل","دوفلامينغو","كوما/بارثولوميو كوما","موريا","هانكوك/بوا هانكوك","جينبي","تيتش/اللحية السوداء","لاو/ترافلغار لو","باغي"]],["أصحاب فواكه اللوغيا (الطبيعية)",0,["إيس","سابو","كروكودايل","إينيل","آوكيجي/كوزان","أكاينو/ساكازوكي","كيزارو/بورسالينو","سموكر","تيتش/اللحية السوداء","سيزر/سيزر كلاون"]],["جزر وممالك مرّ فيها طاقم قبعة القش",0,["ألاباستا","درم","سكايبيا","ووتر سيفن","إنييس لوبي","ثريلر بارك","سابودي","جزيرة الرجال الأسماك","دريسروزا","وانو"]],["قادة وشخصيات البحرية",0,["أكاينو","آوكيجي","كيزارو","فوجيتورا/إيشو","ريوكوغيو/الثور الأخضر","سينغوكو","غارب","كوبي","سموكر","تسورو"]],["أشرار الأركات اللي هزمهم لوفي",0,["باغي","أرلونغ","كروكودايل","إينيل","لوتشي","موريا","دوفلامينغو","كايدو","بيغ مام/شارلوت لينلين","هودي جونز"]],["شخصيات تحمل حرف D في اسمها",0,["لوفي","غارب","دراغون","إيس","روجر/غول دي روجر","تيتش/مارشال دي تيتش","لاو/ترافلغار دي واتر لو","روج/بورتغاس دي روج","ساول/جاغوار دي ساول","روكس/روكس دي زيبيك"]],["شخصيات ماتت في قصة ون بيس",0,["إيس","اللحية البيضاء","روجر","بيلمير","أودن/كوزوكي أودن","كورازون/روسينانتي","فيشر تايغر","أوتوهيمي","ثاتش","كوينا"]],["شخصيات تملك هاكي الملوك",0,["لوفي","شانكس","اللحية البيضاء","روجر","كايدو","بيغ مام","هانكوك","زورو","دوفلامينغو","كاتاكوري"]]],"naruto":[["أعضاء الأكاتسوكي",0,["إيتاتشي","كيسامي","ديدارا","ساسوري","هيدان","كاكوزو","كونان","باين/ناغاتو","زيتسو","توبي/أوبيتو"]],["الوحوش ذات الذيول",0,["شوكاكو/ذو الذيل الواحد","ماتاتابي/ذو الذيلين","إيسوبو/ذو الثلاثة","سون غوكو/ذو الأربعة","كوكو/ذو الخمسة","سايكن/ذو الستة","تشومي/ذو السبعة","غيوكي/ذو الثمانية","كوراما/الكيوبي/ذو التسعة","جوبي/ذو العشرة"]],["دفعة كونوها عدا ناروتو وساسكي",0,["ساكورا","شيكامارو","إينو","تشوجي","هيناتا","كيبا","شينو","روك لي","نيجي","تينتن"]],["تقنيات (جوتسو) مشهورة في ناروتو",0,["راسينغان","تشيدوري","أماتيراسو","تسوكويومي","سوسانو","كاغي بونشين/استنساخ الظل","رازنشوريكن/راسين شوريكن","كاموي","إيدو تينسي","شينرا تينسي"]],["أفراد عشيرة أوتشيها",0,["ساسكي","إيتاتشي","أوبيتو","مادارا","شيسوي","فوغاكو","ميكوتو","إيزونا","ساردا","كاغامي"]],["أتباع أوروتشيمارو ومن عمل معه",0,["كابوتو","كيميمارو","تايويا","جيروبو","كيدومارو","ساكون","سويغيتسو","جوغو","كارين","ساسكي"]],["معلّمون وقادة فرق في ناروتو",0,["كاكاشي","أسوما","كوريناي","غاي/مايتو غاي","ياماتو","جيرايا","إيروكا","تسونادي","أوروتشيمارو","إيبيسو"]],["طبائع التشاكرا وعناصرها",0,["نار","ماء","رياح","برق","أرض/تراب","خشب","جليد","حمم","غبار","انفجار"]],["شخصيات جيل بوروتو",0,["بوروتو","ساردا","ميتسوكي","هيماواري","شيكاداي","إينوجين","تشوتشو","كاواكي","دينكي","إيوابي"]]],"aot":[["من حمل قوة أحد العمالقة التسعة",0,["إرين","أرمين","راينر","بيرتولت","آني","زيك","بيك","بوركو/غاليارد","مارسيل","يمير"]],["ترتيب خريجي دفعة 104 من الأول للعاشر",1,["ميكاسا","راينر","بيرتولت","آني","إرين","جان","ماركو","كوني","ساشا","كريستا/هيستوريا"]],["أعضاء بارزون في فيلق الاستطلاع",0,["ليفاي","إروين","هانجي","مايك","موبليت","بيترا","أوروو","إلد","غونتر","فلوك"]],["شخصيات من مارلي",0,["غابي","فالكو","أودو","زوفيا","بيك","بوركو","كولت","ماغاث","ويلي تايبر/ويلي","لارا تايبر/لارا"]],["شخصيات ماتت في القصة",0,["إروين","هانجي","ساشا","بيرتولت","ماركو","مارسيل","بيترا","هانيس","كارلا","إرين"]],["أسماء عائلات في هجوم العمالقة",0,["ييغر","أكرمان","أرليرت","ريس","فريتز","تايبر","براون","ليونهارت","أزومابيتو","غرايس"]],["أماكن في هجوم العمالقة",0,["شيغانشينا","تروست","ستوهيس","باراديس","مارلي","ليبيريو","هيزورو","حصن سلافا","الغابة العملاقة/غابة الأشجار العملاقة","قلعة أوتغارد"]],["شخصيات نسائية في هجوم العمالقة",0,["ميكاسا","آني","ساشا","هيستوريا","يمير","هانجي","بيترا","بيك","غابي","كارلا"]],["قادة وأصحاب سلطة في هجوم العمالقة",0,["زاكلي/داريوس زاكلي","بيكسيس","نايل دوك/نايل","كيث شاديس","إروين","هانجي","ماغاث","ويلي تايبر","رود ريس","كيني"]]],"bleach":[["قادة الفرق اللي ما خانوا سول سوسايتي",0,["ياماموتو","سوي فونغ","أونوهانا","بياكويا","كومامورا","كيوراكو","هيتسوغايا","زاراكي/كينباتشي","مايوري","أوكيتاكي"]],["الإسبادا من رقم ١ إلى ١٠",1,["ستارك","باراغان","هاليبل","أولكيورا","نويتورا","غريمجو","زوماري","سزايل/سزايل أبورو","آرونيرو","يامي"]],["أسماء زانباكتو مشهورة",0,["زانغيتسو","سينبونزاكورا","هيورينمارو","زابيمارو","سوزوميباتشي","شينسو","كيوكا سويغيتسو","ريوجين جاكا","كاتين كيوكوتسو","سوده نو شيرايوكي"]],["رفاق إيتشيغو",0,["أوريهيمي","تشاد/سادو","أوريو/إيشيدا","روكيا","رينجي","كون","أوراهارا/كيسكي","يوروإيتشي","تاتسوكي","كيغو"]],["نواب القادة (الملازمون)",0,["رينجي","هيناموري","كيرا","هيساغي","ماتسوموتو","ياتشيرو","نيمو","إيسانه","ساساكيبي/تشوجيرو","ناناو"]],["أعداء إيتشيغو الكبار",0,["آيزن","غين","توسين","أولكيورا","غريمجو","يوهاباخ","غينجو","بياكويا","كينباتشي","يامي"]],["مصطلحات بليتش",0,["بانكاي","شيكاي","هولو","أرانكار","مينوس غراندي","غيليان","أدجوكاس","فاستو لوردي","كيدو","شونبو"]],["أماكن في بليتش",0,["كاراكورا","سول سوسايتي","هويكو موندو","لاس نوتشيس","روكونغاي","سيريتيه","دانغاي","سينكايمون","القصر الملكي/قصر الملك الروحي","فاندنرايخ"]],["شخصيات نسائية في بليتش",0,["روكيا","أوريهيمي","يوروإيتشي","سوي فونغ","ماتسوموتو","هاليبل","نيمو","أونوهانا","هيوري","تاتسوكي"]]],"fma":[["شخصيات رئيسية في فل متل ألكيميست",0,["إدوارد/إد","ألفونس/آل","وينري","روي/موستانغ","رايزا/هوكاي","هيوز","أرمسترونغ/أليكس","سكار","لين/لينغ ياو","ماي تشانغ"]],["أشرار فل متل ألكيميست",0,["لاست","غلاتوني","إنفي","غريد","سلوث","راث/كينغ برادلي","برايد/سليم","الأب","كيمبلي","شو تاكر"]],["أماكن في فل متل ألكيميست",0,["أميستريس","سنترال","إيشفال","شين","ريزمبول","ليور","دبليث","بريغز","زيرشيس","راش فالي"]],["شخصيات عسكرية في أميستريس",0,["روي/موستانغ","رايزا/هوكاي","هيوز","أليكس أرمسترونغ","أوليفيا أرمسترونغ","برادلي","هافوك","فالمان","غرومان","بريدا"]],["مصطلحات فل متل ألكيميست",0,["التحويل","المقايضة المتكافئة","حجر الفلاسفة","البوابة","الحقيقة","دائرة التحويل","التحويل البشري","الكيمير","الأوتوميل","الألكاهيستري"]],["شخصيات نسائية في فل متل ألكيميست",0,["وينري","رايزا","إيزومي","لاست","أوليفيا","ماي تشانغ","لان فان","تريشا","غرايشيا","إليشيا"]],["شخصيات ماتت في القصة",0,["هيوز","لاست","إنفي","غريد","برادلي","كيمبلي","شو تاكر","نينا","تريشا","الأب"]],["حلفاء الإخوة في المعركة الأخيرة",0,["روي","رايزا","أليكس أرمسترونغ","أوليفيا","سكار","لين","ماي تشانغ","إيزومي","هوهنهايم","غريد"]],["شخصيات ثانوية محبوبة",0,["إليشيا","غرايشيا","بيناكو","دن","نينا","ألكساندر","بلاك هاياتي","ماريا روس","دينيس بلوك","فوري"]]],"jigokuraku":[["شخصيات جنة الجحيم",0,["غابيمارو","ساغيري","يوزوريها","أزا تشوبي/تشوبي","توما","شيون","تينزا","غانتيتسوساي","فوتشي","نوروغاي"]],["أنميات الساموراي والنينجا المشهورة",0,["ناروتو","قاتل الشياطين","جنة الجحيم","ساموراي إكس/روروني كنشين","غينتاما","ساموراي تشامبلو","باسيليسك","دورورو","نصل الخالد","أفرو ساموراي"]],["أسلحة يابانية تقليدية",0,["كاتانا","شوريكن","كوناي","ناغيناتا","يومي/قوس","واكيزاشي","تانتو","كوساريغاما","ساي","بو/عصا"]],["مصطلحات يابانية في عالم الساموراي والنينجا",0,["شينوبي","رونين","شوغون","دايميو","بوشيدو","سيبوكو/هاراكيري","دوجو","سينسي","كيمونو","نينجتسو"]],["كائنات اليوكاي في الأساطير اليابانية",0,["كيتسوني","تانوكي","كابا","أوني","تينغو","يوكي أونا","نيكوماتا","جوروغومو","كاماايتاتشي","باكو"]],["أنميات الأكشن المظلمة المشهورة",0,["جنة الجحيم","تشينسو مان","هجوم العمالقة","طوكيو غول","بيرسيرك","كلايمور","هيلسنغ","جوجوتسو كايسن","ديفلمان","باراسايت"]],["مقاتلات أنمي مشهورات",0,["ساغيري","يوزوريها","ميكاسا","إيرزا","روكيا","شينوبو","ماكي","نوبارا","ساكورا","تاتسوماكي"]]],"demon_slayer":[["الهاشيرا",0,["غيو","رينغوكو","أوزوي/تينغن","شينوبو","ميتسوري","موئيتشيرو","سانيمي","غيومي","أوباناي","كاناي"]],["الأقمار العليا وسيدهم",0,["كوكوشيبو","دوما","أكازا","هانتنغو","غيوكو","غيوتارو","داكي","ناكيمي","كايغاكو","موزان"]],["أشهر أساليب التنفس",0,["الشمس","الماء","اللهب","الرعد","الرياح","الحجر","الحشرات","الحب","الضباب","الوحش"]],["أصدقاء تانجيرو وداعموه",0,["نيزوكو","زينيتسو","إينوسكي","كاناو","غينيا","أوروكوداكي","أوي","موراتا","هاغانيزوكا","تامايو"]],["شياطين انهزموا في القصة",0,["روي","إنمو","داكي","غيوتارو","هانتنغو","غيوكو","أكازا","دوما","كوكوشيبو","موزان"]],["شخصيات ماتت في قاتل الشياطين",0,["رينغوكو","شينوبو","ميتسوري","أوباناي","موئيتشيرو","غيومي","غينيا","كاناي","سابيتو","ماكومو"]],["شخصيات نسائية في قاتل الشياطين",0,["نيزوكو","شينوبو","كاناو","ميتسوري","كاناي","داكي","تامايو","أوي","ماكومو","ماكيو"]],["أماكن وأركات قاتل الشياطين",0,["الاختيار النهائي","جبل ناتاغومو","القطار اللانهائي/قطار موغين","حي المتعة/حي الترفيه","قرية صانعي السيوف","تدريب الهاشيرا","القلعة اللانهائية","جبل ساغيري","بيت الطبول/بيت تسوزومي","قصر الفراشة"]]],"dr_stone":[["شخصيات دكتور ستون",0,["سينكو","تايجو","يوزوريها","تسوكاسا","كروم","كوهاكو","جين","سويكا","كاسيكي","ريوسوي"]],["اختراعات صنعها سينكو",0,["سائل الإحياء","الكحول","الزجاج","النظارات","دواء السلفا","الكولا","الهاتف","الراديو","السيارة البخارية","المنطاد"]],["أول عشرة عناصر في الجدول الدوري",1,["هيدروجين","هيليوم","ليثيوم","بيريليوم","بورون","كربون","نيتروجين","أكسجين","فلور","نيون"]],["علماء مشهورون",0,["نيوتن","أينشتاين","إديسون","تسلا","ماري كوري","داروين","غاليليو","باستور","ابن الهيثم","جابر بن حيان"]],["اختراعات غيّرت العالم",0,["المطبعة","المصباح الكهربائي","الهاتف","المحرك البخاري","الطائرة","السيارة","الراديو","التلفزيون","الإنترنت","البنسلين"]],["وحدات قياس علمية",0,["متر","كيلوغرام","ثانية","أمبير","كلفن","مول","كانديلا","نيوتن","واط","فولت"]],["أدوات المختبر",0,["أنبوب اختبار","دورق","قمع","ميزان","مجهر","موقد بنزن","ماصة","سحاحة","مخبار مدرج","حامل أنابيب"]],["أجرام المجموعة الشمسية",0,["عطارد","الزهرة","الأرض","المريخ","المشتري","زحل","أورانوس","نبتون","الشمس","بلوتو"]],["مركبات كيميائية مشهورة",0,["الماء","ملح الطعام/كلوريد الصوديوم","حمض الكبريتيك","حمض النيتريك","حمض الهيدروكلوريك","الأمونيا","ثاني أكسيد الكربون","الإيثانول/الكحول","الميثان","بيكربونات الصوديوم"]]],"vinland":[["شخصيات فينلاند ساغا",0,["ثورفين","أشيلاد/أسكلاد","كانوت","ثوركل","ثورز","إينار","ليف","بيورن","هيلغا","يلفا"]],["مستكشفون مشهورون عبر التاريخ",0,["ليف إريكسون","كولومبوس","ماجلان","فاسكو دا غاما","ماركو بولو","ابن بطوطة","جيمس كوك","أموندسن","أمريكو فسبوتشي","ابن ماجد"]],["أسلحة العصور الوسطى",0,["سيف","فأس","رمح","درع","قوس","قوس مستعرض/نشاب","خنجر","مطرقة حرب","منجنيق","صولجان"]],["عواصم شمال وغرب أوروبا",0,["كوبنهاغن","أوسلو","ستوكهولم","هلسنكي","ريكيافيك","لندن","دبلن","أمستردام","تالين","ريغا"]],["أنميات تاريخية ومغامرات",0,["فينلاند ساغا","غولدن كاموي","ساموراي تشامبلو","ساموراي إكس","دورورو","بيرسيرك","فل متل ألكيميست","كينغدوم","أسطورة أرسلان","غينتاما"]]],"death_note":[["شخصيات ديث نوت",0,["لايت","إل","ميسا","ريوك","ريم","نير","ميلو","ماتسودا","سويتشيرو","ميكامي"]],["أنميات غموض وتحقيق مشهورة",0,["ديث نوت","المحقق كونان","مونستر","كود غياس","ستاينز غيت","أرض الميعاد/ذا بروميسد نيفرلاند","إرازد","موريارتي","هيوكا","باراسايت"]],["محققون مشهورون في الخيال",0,["شيرلوك هولمز","هيركيول بوارو","إل","كونان","الآنسة ماربل","كولومبو","كوغورو موري","هيجي","نانسي درو","باتمان"]],["شخصيات ماتت في ديث نوت",0,["إل","واتاري","ريم","ميلو","سويتشيرو","تاكادا","ميكامي","لايت","ريي بنبر","ناومي"]],["أشياء مشهورة في ديث نوت",0,["الدفتر/ديث نوت","التفاح","الشوكولاتة","الحلويات/الكيك","رقائق البطاطس/الشيبس","الساعة","عيون الشينيغامي","البازل/الألغاز"]],["ألقاب وأسماء مستعارة في ديث نوت",0,["كيرا","إل","ريوزاكي","ريوغا هيديكي","نير","ميلو","كيرا الثاني","واتاري"]]],"black_clover":[["أعضاء الثيران السوداء",0,["آستا","نويل","يامي","لاك","ماغنا","فانيسا","فينرال","غوش","تشارمي","غوردون"]],["شخصيات بلاك كلوفر",0,["آستا","يونو","نويل","يامي","جوليوس","لاك","ماغنا","ميموزا","كلاوس","ليبي"]],["أشرار بلاك كلوفر",0,["ليخت","باتري","فيتو","فانا","زينون","دانتي","فانيكا","لوسيفيرو","لوسيوس","سالي"]],["أنواع السحر وأصحابها",0,["ضد السحر","الرياح","الماء","الظلام","الزمن","البرق","النار","الخيوط","المكان","المرآة"]],["فرق الفرسان السحريين التسعة",0,["الثيران السوداء","الفجر الذهبي","الأسد القرمزي","النسر الفضي","فرس النبي الأخضر","الطاووس المرجاني","الأوركا الأرجوانية","الوردة الزرقاء","الغزال المائي"]]],"avatar":[["فريق الأفاتار وأصدقاؤه",0,["أنغ","كتارا","سوكا","توف","زوكو","سوكي","آيرو","آبا","مومو","بومي"]],["شخصيات أمة النار",0,["أوزاي","آزولا","زوكو","آيرو","ماي","تاي لي","زاو","أورسا","لو تين","سوزين"]],["أماكن في عالم الأفاتار",0,["با سينغ سي","أوماشو","المعبد الهوائي الجنوبي","قبيلة الماء الشمالية","قبيلة الماء الجنوبية","جزيرة كيوشي","جزيرة إمبر","الصخرة المغلية","مكتبة وان شي تونغ","المستنقع"]],["أنواع التسخير",0,["الماء","النار","الأرض","الهواء","المعدن","الدم","البرق","الحمم","الطاقة","النبات"]],["شخصيات أسطورة كورا",0,["كورا","ماكو","بولين","أسامي","تينزين","لين بيفونغ","أمون","زهير","كوفيرا","ميلو"]],["أشرار عالم الأفاتار",0,["أوزاي","آزولا","زاو","لونغ فينغ","هاما","جيت","أمون","زهير","أونالاك","كوفيرا"]]],"football_aam":[["أندية سعودية مشهورة",0,["الهلال","النصر","الاتحاد","الأهلي","الشباب","الاتفاق","التعاون","الفتح","الرائد","الفيحاء"]],["أندية إنجليزية مشهورة",0,["مانشستر يونايتد","ليفربول","أرسنال","تشيلسي","مانشستر سيتي","توتنهام","نيوكاسل","إيفرتون","أستون فيلا","وست هام"]],["أندية إسبانية مشهورة",0,["ريال مدريد","برشلونة","أتلتيكو مدريد","إشبيلية","فالنسيا","فياريال","ريال سوسيداد","أتلتيك بلباو","ريال بيتيس","سيلتا فيغو"]],["أندية إيطالية مشهورة",0,["يوفنتوس","ميلان","إنتر","روما","لاتسيو","نابولي","فيورنتينا","أتالانتا","تورينو","بولونيا"]],["أندية ألمانية مشهورة",0,["بايرن ميونخ","دورتموند","لايبزيغ","ليفركوزن","شالكه","فولفسبورغ","فرانكفورت","مونشنغلادباخ","شتوتغارت","فيردر بريمن"]],["لاعبون فازوا بالكرة الذهبية",0,["ميسي","كريستيانو رونالدو","مودريتش","بنزيما","رودري","كاكا","رونالدينيو","زيدان","رونالدو البرازيلي/رونالدو الظاهرة","فان باستن"]],["مراكز اللاعبين في الملعب",0,["حارس مرمى/حارس","قلب دفاع/مدافع","ظهير أيمن","ظهير أيسر","وسط دفاعي/محور","وسط ميدان/لاعب وسط","صانع ألعاب","جناح أيمن","جناح أيسر","مهاجم/رأس حربة"]],["مدربون مشهورون",0,["غوارديولا","مورينيو","كلوب","أنشيلوتي","فيرغسون","زيدان","سيميوني","فينغر","كونتي","ديشامب"]],["مصطلحات كرة القدم",0,["تسلل","ركلة جزاء/بلنتي","ضربة حرة/فاول","ركنية/كورنر","رمية تماس/أوت","بطاقة صفراء","بطاقة حمراء","هاتريك","الوقت بدل الضائع","ركلات الترجيح"]],["ملاعب مشهورة",0,["كامب نو","سانتياغو برنابيو","أولد ترافورد","أنفيلد","سان سيرو","أليانز أرينا","ويمبلي","ماراكانا","سيغنال إيدونا بارك","ملعب الملك فهد/استاد الملك فهد"]]],"ucl":[["أشهر أبطال دوري الأبطال",0,["ريال مدريد","ميلان","بايرن ميونخ","ليفربول","برشلونة","أياكس","إنتر","مانشستر يونايتد","يوفنتوس","تشيلسي"]],["من أكثر هدافي دوري الأبطال",0,["كريستيانو رونالدو","ميسي","ليفاندوفسكي","بنزيما","راؤول","توماس مولر","فان نيستلروي","دي ستيفانو","تييري هنري","إبراهيموفيتش"]],["مدربون فازوا بدوري الأبطال",0,["أنشيلوتي","زيدان","غوارديولا","كلوب","فيرغسون","مورينيو","هاينكس","فليك","توخيل","لويس إنريكي"]],["ملاعب استضافت نهائي دوري الأبطال",0,["ويمبلي","سان سيرو","أولد ترافورد","أتاتورك","واندا متروبوليتانو","برنابيو","ستاد دو فرانس","أليانز أرينا","ملعب الضوء","ملعب الألفية"]],["كل الأندية البريطانية والألمانية اللي فازت باللقب",0,["ليفربول","مانشستر يونايتد","تشيلسي","مانشستر سيتي","نوتنغهام فورست","أستون فيلا","سيلتك","بايرن ميونخ","دورتموند","هامبورغ"]],["كل الأندية الإسبانية والإيطالية والبرتغالية والهولندية اللي فازت باللقب",0,["ريال مدريد","برشلونة","ميلان","إنتر","يوفنتوس","بنفيكا","بورتو","أياكس","فينورد","آيندهوفن"]],["مدن استضافت النهائي من 2013 إلى 2024",0,["لندن","لشبونة","برلين","ميلانو","كارديف","كييف","مدريد","بورتو","باريس","إسطنبول"]],["حراس فازوا بدوري الأبطال",0,["كاسياس","كورتوا","نوير","أليسون","إيدرسون","دوناروما","إدوارد ميندي","فان دير سار","بيتر تشيك","فالديس"]]],"world_cup":[["الدول المستضيفة لكأس العالم من 1990 إلى 2022",1,["إيطاليا","أمريكا","فرنسا","كوريا الجنوبية","اليابان","ألمانيا","جنوب أفريقيا","البرازيل","روسيا","قطر"]],["أشهر هدافي كأس العالم",0,["كلوزه","رونالدو البرازيلي","غيرد مولر","فونتين","ميسي","مبابي","بيليه","كلينسمان","باتيستوتا","لينيكر"]],["كل المنتخبات العربية اللي تأهلت لكأس العالم",0,["السعودية","المغرب","تونس","مصر","الجزائر","قطر","العراق","الكويت","الإمارات","الأردن"]],["نجوم فازوا بكأس العالم",0,["ميسي","مبابي","زيدان","رونالدو البرازيلي","بيليه","مارادونا","إنييستا","كلوزه","بيكنباور","رونالدينيو"]],["مدربون فازوا بكأس العالم",0,["سكالوني","ديشامب","لوف","ديل بوسكي","ليبي","سكولاري","جاكيه","بيكنباور","بيلاردو","مينوتي"]],["منتخبات أفريقية شاركت في كأس العالم",0,["المغرب","السنغال","الكاميرون","نيجيريا","غانا","تونس","مصر","الجزائر","ساحل العاج","جنوب أفريقيا"]],["كل الدول المستضيفة لكأس العالم من 2026 إلى 2034",0,["أمريكا","كندا","المكسيك","المغرب","إسبانيا","البرتغال","الأوروغواي","الأرجنتين","الباراغواي","السعودية"]],["كل المنتخبات اللي خسرت نهائي كأس العالم",0,["هولندا","المجر","تشيكوسلوفاكيا","السويد","كرواتيا","الأرجنتين","ألمانيا","البرازيل","إيطاليا","فرنسا"]],["كل المنتخبات اللي فازت بكأس العالم",0,["البرازيل","ألمانيا","إيطاليا","الأرجنتين","فرنسا","الأوروغواي","إنجلترا","إسبانيا"]],["كل اللاعبين السعوديين اللي سجلوا في كأس العالم",0,["سامي الجابر","فؤاد أنور","فهد الغشيان","سعيد العويران","يوسف الثنيان","ياسر القحطاني","سلمان الفرج","سالم الدوسري","صالح الشهري"]]],"who_player":[["لاعبون برازيليون مشهورون",0,["بيليه","رونالدو","رونالدينيو","كاكا","نيمار","روبرتو كارلوس","ريفالدو","روماريو","فينيسيوس","كافو"]],["لاعبون أرجنتينيون مشهورون",0,["ميسي","مارادونا","باتيستوتا","دي ماريا","أغويرو","كريسبو","زانيتي","ريكيلمي","تيفيز","ألفاريز"]],["لاعبون فرنسيون مشهورون",0,["زيدان","هنري","مبابي","بنزيما","غريزمان","بلاتيني","بوغبا","كانتي","ريبيري","تريزيغيه"]],["لاعبون إنجليز مشهورون",0,["بيكهام","جيرارد","لامبارد","روني","كين","بيلينغهام","ساكا","أوين","شيرر","تيري"]],["لاعبون عرب لعبوا في أوروبا",0,["محمد صلاح","رياض محرز","أشرف حكيمي","حكيم زياش","ياسين بونو","سفيان أمرابط","عمر مرموش","إسماعيل بن ناصر","نصير مزراوي","يوسف النصيري"]],["نجوم لعبوا للهلال",0,["سامي الجابر","ياسر القحطاني","محمد الشلهوب","نواف التمياط","يوسف الثنيان","سالم الدوسري","نيمار","ميتروفيتش","روبن نيفيز","محمد الدعيع"]],["نجوم لعبوا للنصر",0,["ماجد عبدالله","كريستيانو رونالدو","ساديو ماني","تاليسكا","بروزوفيتش","لابورت","أوتافيو","محمد السهلاوي","حسين عبدالغني","حمدالله"]],["نجوم لعبوا للاتحاد",0,["محمد نور","بنزيما","كانتي","فابينيو","حمدالله","رومارينيو","كورونادو","أحمد حجازي","حمد المنتشري","مختار فلاتة"]],["حراس مرمى أسطوريون",0,["بوفون","كاسياس","نوير","أوليفر كان","شمايكل","ياشين","دينو زوف","فان دير سار","بيتر تشيك","محمد الدعيع"]],["لاعبون برتغاليون مشهورون",0,["كريستيانو رونالدو","فيغو","أوزيبيو","ديكو","برونو فيرنانديز","برناردو سيلفا","روبن دياز","جواو فيليكس","بيبي","رافائيل لياو"]]],"club_logos":[["أندية في شعارها حيوان",0,["تشيلسي","ليفربول","توتنهام","وولفرهامبتون","ليستر سيتي","كريستال بالاس","بنفيكا","لاتسيو","روما","سبورتنغ لشبونة"]],["أندية لونها الأساسي أحمر",0,["مانشستر يونايتد","ليفربول","أرسنال","بايرن ميونخ","بنفيكا","نوتنغهام فورست","الأهلي المصري","الرائد","النجم الأحمر","سبارتاك موسكو"]],["أندية لونها الأساسي أزرق",0,["الهلال","تشيلسي","إيفرتون","مانشستر سيتي","نابولي","لاتسيو","بورتو","شالكه","ليستر سيتي","رينجرز"]],["أندية لونها الأساسي أصفر",0,["النصر","الاتحاد","دورتموند","فياريال","التعاون","فنربخشة","نانت","واتفورد","بوكا جونيورز","الوصل"]],["أندية لونها الأساسي أخضر",0,["الأهلي السعودي","الرجاء","سبورتنغ لشبونة","سيلتك","فيردر بريمن","فولفسبورغ","سانت إتيان","ريال بيتيس","الاتفاق","بالميراس"]],["أندية ألوانها أبيض وأسود",0,["يوفنتوس","نيوكاسل","الشباب","بشكتاش","فولهام","بوتافوغو","سانتوس","كولو كولو","أودينيزي","شارلروا"]],["أندية من لندن",0,["أرسنال","تشيلسي","توتنهام","وست هام","كريستال بالاس","فولهام","برينتفورد","كوينز بارك رينجرز","ميلوول","تشارلتون"]],["أندية عريقة تأسست قبل 1900",0,["مانشستر يونايتد","ليفربول","أرسنال","إيفرتون","أستون فيلا","ميلان","برشلونة","يوفنتوس","سيلتك","رينجرز"]]],"common_club":[["لاعبون لعبوا لريال مدريد وبرشلونة",0,["لويس فيغو","رونالدو البرازيلي","مايكل لاودروب","لويس إنريكي","بيرند شوستر","سافيولا","صامويل إيتو","هاجي","ألفونسو","بروسينيتشكي"]],["لاعبون لعبوا لمانشستر يونايتد وريال مدريد",0,["بيكهام","كريستيانو رونالدو","فان نيستلروي","هاينزه","دي ماريا","فاران","كاسيميرو","مايكل أوين","ريغيلون","تشيتشاريتو"]],["نجوم عالميون لعبوا في الدوري السعودي",0,["كريستيانو رونالدو","بنزيما","نيمار","كانتي","ساديو ماني","فيرمينو","رياض محرز","ميتروفيتش","هندرسون","لابورت"]],["لاعبون لعبوا لميلان وإنتر",0,["رونالدو البرازيلي","إبراهيموفيتش","سيدورف","بيرلو","فييري","باجيو","بالوتيلي","كريسبو","تشالهان أوغلو","دافيدز"]],["لاعبون لعبوا لتشيلسي وأرسنال",0,["آشلي كول","فابريغاس","جيرو","ديفيد لويز","جورجينيو","أوباميانغ","بيتر تشيك","ويليان","غالاس","هافيرتز"]],["لاعبون لعبوا لليفربول وريال مدريد",0,["مايكل أوين","تشابي ألونسو","ماكمانامان","أنيلكا","أربيلوا","نوري شاهين","مورينتس","دوديك","ألكسندر أرنولد"]],["لاعبون لعبوا ليوفنتوس وريال مدريد",0,["زيدان","كريستيانو رونالدو","كانافارو","إيمرسون","دانيلو","خضيرة","موراتا","هيغواين","مايكل لاودروب"]]],"ucl_winner":[["كل الأندية اللي فازت بدوري الأبطال مرة وحدة بس",0,["مانشستر سيتي","باريس سان جيرمان","مارسيليا","دورتموند","هامبورغ","أستون فيلا","سيلتك","فينورد","آيندهوفن","ستيوا بوخارست","النجم الأحمر"]],["كل الأندية اللي فازت باللقب مرتين أو أكثر",0,["ريال مدريد","ميلان","بايرن ميونخ","ليفربول","برشلونة","أياكس","إنتر","مانشستر يونايتد","يوفنتوس","بنفيكا","تشيلسي","بورتو","نوتنغهام فورست"]],["كل الأندية اللي خسرت النهائي بين 1956 و1984 وما فازت باللقب أبداً",0,["ريمس","فيورنتينا","فرانكفورت","بارتيزان","باناثينايكوس","أتلتيكو مدريد","ليدز","سانت إتيان","مونشنغلادباخ","كلوب بروج","مالمو","روما"]],["كل الأندية اللي خسرت النهائي بعد 1990 وما فازت باللقب أبداً",0,["سامبدوريا","فالنسيا","ليفركوزن","موناكو","أرسنال","أتلتيكو مدريد","توتنهام"]],["كل أبطال دوري الأبطال في التسعينات",0,["ميلان","النجم الأحمر","برشلونة","مارسيليا","أياكس","يوفنتوس","دورتموند","ريال مدريد","مانشستر يونايتد"]],["كل أبطال دوري الأبطال في الثمانينات",0,["نوتنغهام فورست","ليفربول","أستون فيلا","هامبورغ","يوفنتوس","ستيوا بوخارست","بورتو","آيندهوفن","ميلان"]],["كل أبطال دوري الأبطال من 2010 إلى 2025",0,["إنتر","برشلونة","تشيلسي","بايرن ميونخ","ريال مدريد","ليفربول","مانشستر سيتي","باريس سان جيرمان"]],["كل أبطال دوري الأبطال من 2000 إلى 2009",0,["ريال مدريد","بايرن ميونخ","ميلان","بورتو","ليفربول","برشلونة","مانشستر يونايتد"]],["كل أبطال دوري الأبطال في الستينات والسبعينات",0,["ريال مدريد","بنفيكا","ميلان","إنتر","سيلتك","مانشستر يونايتد","فينورد","أياكس","بايرن ميونخ","ليفربول","نوتنغهام فورست"]]],"breaking_bad":[["شخصيات بريكنغ باد",0,["والتر وايت/هايزنبرغ/والتر","جيسي","سكايلر","هانك","ماري","والتر جونيور/فلين","سول/سول غودمان","مايك","غوس","تود"]],["أعداء وتجار في بريكنغ باد",0,["توكو","غوس","تود","جاك","هيكتور","دون إلاديو","كريزي 8","إيميليو","ليديا","التوأم/الأخوين سالامانكا"]],["شخصيات ماتت في بريكنغ باد",0,["والتر","هانك","غوس","مايك","جين","توكو","هيكتور","تود","جاك","غيل"]],["أماكن في بريكنغ باد",0,["ألبوكيركي","لوس بولوس","مغسلة السيارات","المغسلة الصناعية","الكرافان/عربة الطبخ","الصحراء","المكسيك","نيو هامبشاير","بيت والتر","مكتب سول"]],["مسلسلات جريمة مشهورة",0,["بريكنغ باد","بتر كول سول","ناركوس","أوزارك","ذا واير","السوبرانوز","بيكي بلايندرز","ترو ديتكتف","مايندهانتر","دكستر"]],["ممثلو بريكنغ باد",0,["براين كرانستون","آرون بول","آنا غن","دين نوريس","بوب أودنكيرك","جيانكارلو إسبوزيتو","جوناثان بانكس","بيتسي برانت","آر جيه ميت","جيسي بليمونز"]]],"got":[["البيوت الكبيرة في صراع العروش",0,["ستارك","لانستر","تارغيريان","باراثيون","غرايجوي","تايريل","مارتل","أرين","تولي","بولتون"]],["عائلة ستارك",0,["نيد","كاتلين","روب","سانسا","آريا","بران","ريكون","جون سنو","بنجين","ليانا"]],["أماكن في صراع العروش",0,["وينترفيل","كينغز لاندينغ","الجدار","كاسترلي روك","دراغونستون","هايغاردن","دورن","ميرين","براڤوس","القلعة السوداء"]],["شخصيات ماتت في صراع العروش",0,["نيد","روب","كاتلين","جوفري","تايوين","أوبرين","ستانيس","رامزي","الملك الليل","سيرسي"]],["ممثلو صراع العروش",0,["كيت هارينغتون","إميليا كلارك","بيتر دينكلج","لينا هيدي","صوفي تيرنر","ميسي ويليامز","نيكولاي كوستر والداو","شون بين","أيدن غيلن","تشارلز دانس"]],["ألقاب شخصيات صراع العروش",0,["أم التنانين","قاتل الملك","الكلب","الجبل","الإصبع الصغير","العنكبوت","ملك الشمال","العفريت","الغراب ذو العيون الثلاث","الأفعى الحمراء"]],["شعارات البيوت",0,["الذئب","الأسد","التنين","الأيل","الكراكن/الحبار","الوردة","الشمس","الصقر","السمكة/التراوت","الرجل المسلوخ"]],["عائلة لانستر",0,["تايوين","سيرسي","جيمي","تيريون","جوفري","تومن","ميرسيلا","لانسل","كيفان"]]],"twd":[["شخصيات الموتى السائرون",0,["ريك","كارل","داريل","ميشون","غلين","ماغي","نيغان","كارول","ميرل","شين"]],["أشرار الموتى السائرون",0,["الحاكم","نيغان","ألفا","بيتا","غاريث","سيمون","دوايت","جادس"]],["أماكن في الموتى السائرون",0,["أتلانتا","مزرعة هيرشل","السجن","وودبري","تيرمينوس","ألكساندريا","هيلتوب","المملكة","الملاذ/السانكتشوري","الكومنولث"]],["شخصيات ماتت في الموتى السائرون",0,["شين","لوري","غلين","أبراهام","كارل","هيرشل","أندريا","دايل","تايريس","بيث"]],["ممثلو الموتى السائرون",0,["أندرو لينكولن","نورمان ريدوس","جيفري دين مورغان","ستيفن يون","لورين كوهان","دانا غوريرا","ميليسا مكبرايد","تشاندلر ريغز","جون برنثال","مايكل رووكر"]],["أعمال زومبي مشهورة",0,["الموتى السائرون","خوفاً من الموتى","ذا لاست أوف أس","كينغدم","كلنا موتى/أول أوف أس آر ديد","زد نيشن","آيزومبي","قطار إلى بوسان","حرب العالم زد","28 يوماً لاحقاً"]]],"hotd":[["شخصيات هاوس أوف ذا دراغون",0,["رينيرا","ديمون","أليسنت","فيسيريس","إيغون","إيموند","أوتو هايتاور/أوتو","كورليس","رينيس","كريستون كول"]],["تنانين هاوس أوف ذا دراغون",0,["كاراكسيس","سيراكس","فيغار","سنفاير","ميليز","آراكس","فيرماكس","تيساريون","فيرميثور","سيلفروينغ"]],["ممثلو هاوس أوف ذا دراغون",0,["مات سميث","إيما دارسي","أوليفيا كوك","بادي كونسيداين","ريس إيفانز","إوان ميتشل","توم غلين كارني","ستيف توسان","إيف بيست","فابيان فرانكل"]],["بيوت ويستروس في هاوس أوف ذا دراغون",0,["تارغيريان","هايتاور","فيلاريون","ستارك","لانستر","باراثيون","أرين","سترونغ","تولي","بلاكوود"]],["الجيل الجديد من التارغيريان في هاوس أوف ذا دراغون",0,["جاسيريس/جيس","لوسيريس/لوك","جوفري","إيغون","هيلينا","إيموند","دايرون","بيلا","رينا"]],["أماكن في هاوس أوف ذا دراغون",0,["كينغز لاندينغ","دراغونستون","هارنهال","ستورمز إند","أولدتاون","دريفتمارك","وينترفيل","ستيبستونز"]]],"vikings":[["شخصيات فايكنغ",0,["راغنار","لاغيرثا","بيورن","رولو","فلوكي","إيفار","أوبي","هفيتسيرك","أثيلستان","إكبرت"]],["أبناء راغنار",0,["بيورن","أوبي","هفيتسيرك","سيغورد","إيفار","ماغنوس"]],["آلهة الأساطير الإسكندنافية",0,["أودين","ثور","لوكي","فريا","فريغ","بالدر","تير","هايمدال","هيل","فراير"]],["أماكن في مسلسل فايكنغ",0,["كاتيغات","باريس","ويسيكس","نورثمبريا","أوبسالا","فالهالا","آيسلندا","ميرسيا","كييف","إنجلترا"]],["ممثلو فايكنغ",0,["ترافيس فيمل","كاثرين وينيك","ألكساندر لودفيغ","كلايف ستاندن","غوستاف سكارسغارد","أليكس هوغ أندرسن","جورج بلاغدن","لينوس رواش","جوردان باتريك سميث","ماركو إلسو"]],["شعوب أوروبا القديمة",0,["الفايكنغ","الأنجلوساكسون","الفرنجة","الرومان","الكلت","القوط","الوندال","الهون","الساكسون","البيكت"]]],"bcs":[["شخصيات بتر كول سول",0,["جيمي/سول غودمان","كيم","مايك","نانتشو","لالو","غوس","هوارد","تشاك","هيكتور","توكو"]],["شخصيات ظهرت في بتر كول سول وبريكنغ باد",0,["سول","مايك","غوس","هيكتور","توكو","والتر","جيسي","هيول","فرانشيسكا","إد"]],["محامون مشهورون في المسلسلات والأفلام",0,["سول غودمان","هارفي سبيكتر","مايك روس","أتيكوس فينش","ديرديفيل/مات ميردوك","ميكي هالر","أليشيا فلوريك","إيلي مكبيل"]],["رجال الكارتل في بتر كول سول وبريكنغ باد",0,["هيكتور","توكو","لالو","ماركو","ليونيل","خوان بولسا","دون إلاديو","نانتشو","كريزي 8"]],["مسلسلات المحاكم والمحامين",0,["سوتس","بتر كول سول","ذا غود وايف","المحامي لينكولن","هاو تو غيت أواي ويذ ميردر","بوسطن ليغال","آلي مكبيل","ديرديفيل"]],["ممثلو بتر كول سول",0,["بوب أودنكيرك","ريا سيهورن","جوناثان بانكس","مايكل ماندو","توني دالتون","جيانكارلو إسبوزيتو","باتريك فابيان","مايكل ماكين","مارك مارغوليس"]]],"punisher":[["شخصيات ذا بانيشر",0,["فرانك كاسل","كارين بيج","بيلي روسو","ميكرو","دينا مدني","كيرتس","جون بيلغريم","إيمي"]],["أبطال وشخصيات مارفل على نتفليكس",0,["ديرديفيل","جيسيكا جونز","لوك كيج","آيرون فيست","بانيشر","إليكترا","كولين وينغ","ميستي نايت","كيلغريف","كينغبين"]],["أبطال مضادون مشهورون",0,["بانيشر","ديدبول","فينوم","ولفرين","هارلي كوين","رد هود","بلاك آدم","ديكستر","والتر وايت","جون ويك"]],["شخصيات مارفل المشهورة",0,["سبايدرمان","آيرون مان","كابتن أمريكا","ثور","هالك","بلاك ويدو","دكتور سترينج","بلاك بانثر","ثانوس","لوكي"]],["ممثلو مسلسلات مارفل على نتفليكس",0,["جون برنثال","تشارلي كوكس","كريستن ريتر","مايك كولتر","فين جونز","ديبورا آن وول","فينسنت دونوفريو"]]],"prison_break":[["شخصيات بريزون بريك",0,["مايكل","لينكولن","سارة","تي باغ","ماهون","سوكري","سي نوت","بيليك","أبروزي","كيلرمان"]],["الثمانية اللي هربوا من فوكس ريفر",0,["مايكل","لينكولن","سوكري","أبروزي","تي باغ","سي نوت","تويينر","هايواير"]],["أفلام ومسلسلات عن السجن والهروب",0,["بريزون بريك","الخلاص من شاوشانك","الهروب من ألكاتراز","بابيون","الهروب الكبير","كون إير","الصخرة/ذا روك","خطة الهروب","الميل الأخضر","أورانج إز ذا نيو بلاك"]],["ممثلو بريزون بريك",0,["وينتورث ميلر","دومينيك بورسيل","سارة واين كاليس","روبرت كنبر","ويليام فيكتنر","أماوري نولاسكو","روكموند دنبار","ويد ويليامز","بيتر ستورماري","بول أديلشتاين"]],["مسلسلات أكشن وإثارة أمريكية مشهورة",0,["بريزون بريك","24","لوست","هيروز","هوملاند","ذا بلاكليست","بيرسون أوف إنترست","الموتى السائرون","بريكنغ باد","ستريك باك"]]],"asoiaf":[["روايات أغنية الجليد والنار بالترتيب",1,["لعبة العروش","صدام الملوك","عاصفة السيوف","وليمة للغربان","رقصة مع التنانين","رياح الشتاء","حلم بالربيع"]],["أقاليم ويستروس",0,["الشمال","الأراضي النهرية","الوادي","الغرب","الريتش","الأراضي العاصفة","دورن","الجزر الحديدية","أراضي التاج"]],["المدن الحرة التسع",0,["براڤوس","بنتوس","ليس","تيروش","ميير","فولانتيس","لوراث","نوركوس","قوهور"]],["سيوف فاليرية مشهورة",0,["المخلب الطويل/لونغكلو","الجليد/آيس","حافظ القسم/أوثكيبر","نحيب الأرملة/ويدوز وايل","النار السوداء/بلاكفاير","الأخت المظلمة/داركسيستر"]],["البيوت الكبرى في الروايات",0,["ستارك","لانستر","تارغيريان","باراثيون","غرايجوي","تايريل","مارتل","أرين","تولي"]],["شخصيات تُروى القصة من وجهة نظرها",0,["نيد","كاتلين","سانسا","آريا","بران","جون سنو","دينيريس","تيريون","جيمي","سيرسي"]],["ذئاب أطفال ستارك",0,["غوست","نايميريا","ليدي","سمر","غراي ويند","شاغي دوغ"]]],"ark":[["مخلوقات تقدر تروّضها في آرك",0,["تي ريكس/ريكس","رابتور","ترايسيراتوبس/تريكي","باراصور","أرجنتافيس","تيرانودون","سبينو","ميغالودون","ماموث","ثيريزينو"]],["خرائط آرك",0,["ذا آيلاند","سكورتشد إيرث","أبيريشن","إكستنكشن","جينيسيس","راغناروك","ذا سنتر","فالغيرو","كريستال آيلز","لوست آيلاند"]],["زعماء آرك",0,["البروودمذر/أم الحضنة","الميغابيثيكوس","التنين","المانتيكور","روكويل","الأوفرسير"]],["موارد في آرك",0,["خشب","حجر","ألياف","معدن","صوان/فلينت","جلد","كريستال","أوبسيديان","زيت","سيليكا/لؤلؤ"]],["ديناصورات حقيقية مشهورة",0,["تي ريكس","فيلوسيرابتور","ترايسيراتوبس","ستيغوسورس","براكيوسورس","سبينوصور","أنكيلوصور","باراصورولوفس","ديلوفوصور","ألوصور"]],["ألعاب البقاء المشهورة",0,["آرك","ماينكرافت","رست","ذا فورست","فالهايم","دونت ستارف","سب نوتيكا","داي زد","كونان إكسايلز","سفن دايز تو داي"]]],"minecraft":[["موبات خطيرة في ماينكرافت",0,["زومبي","سكيليتون/هيكل عظمي","كريبر","عنكبوت/سبايدر","إندرمان","ساحرة/ويتش","سلايم","فانتوم","بليز","غاست"]],["خامات ماينكرافت",0,["فحم","حديد","ذهب","ألماس/دايموند","زمرد/إميرالد","ريدستون","لابيس لازولي","نحاس","كوارتز","نذرايت"]],["بيئات (بايومز) في ماينكرافت",0,["غابة","صحراء","سافانا","ثلجية/تندرا","أدغال/جنغل","مستنقع","محيط","جبال","جزيرة الفطر","بادلاندز/ميسا"]],["حيوانات مسالمة في ماينكرافت",0,["بقرة","خروف","خنزير","دجاجة","حصان","ذئب","قطة","أرنب","باندا","ثعلب"]],["أدوات ماينكرافت",0,["معول/بيكاكس","فأس","مجرفة/شوفل","سيف","هو/مجرفة زراعة","صنارة","قوس","ولاعة/صوان وفولاذ","مقص","درع"]],["بلوكات مهمة في ماينكرافت",0,["طاولة الصناعة/كرافتينغ تيبل","فرن","صندوق/تشست","سرير","طاولة السحر/إنتشانت تيبل","سندان","أوبسيديان","تي إن تي","رف الكتب","برميل"]],["زعماء ووحوش خاصة في ماينكرافت",0,["إندر دراغون","ويذر","إلدر غارديان","وردن","رافجر","إيفوكر","فينديكيتور","بيليجر","شولكر","بريز"]],["ألعاب البناء والعالم المفتوح",0,["ماينكرافت","روبلوكس","تيراريا","ذا سيمز","سيتيز سكايلاينز","ستارديو فالي","آرك","فالهايم","رست","نو مانز سكاي"]]],"capitals":[["عواصم عربية",0,["الرياض","القاهرة","بغداد","دمشق","عمّان","بيروت","الرباط","تونس","الجزائر","الخرطوم"]],["عواصم أوروبية",0,["باريس","لندن","برلين","مدريد","روما","لشبونة","أمستردام","فيينا","أثينا","وارسو"]],["عواصم آسيوية",0,["طوكيو","بكين","سيول","نيودلهي","جاكرتا","بانكوك","مانيلا","كوالالمبور","هانوي","إسلام آباد"]],["عواصم أفريقية غير عربية",0,["أبوجا","نيروبي","أديس أبابا","أكرا","داكار","بريتوريا","كمبالا","كينشاسا","لواندا","دودوما"]],["عواصم الأمريكتين",0,["واشنطن","أوتاوا","مكسيكو سيتي","برازيليا","بوينس آيرس","سانتياغو","ليما","بوغوتا","كاراكاس","هافانا"]],["عواصم مو أكبر مدينة في بلدها",0,["واشنطن","أوتاوا","كانبرا","برازيليا","أنقرة","أبوجا","إسلام آباد","الرباط","بيرن/برن","ويلينغتون"]],["عواصم تبدأ بحرف الباء",0,["باريس","برلين","بكين","بغداد","بيروت","بانكوك","بروكسل","بودابست","بوخارست","بيرن/برن"]],["عواصم تبدأ بحرف الميم",0,["مدريد","موسكو","مسقط","مقديشو","مانيلا","مكسيكو سيتي","مونتيفيديو","مينسك","مابوتو","ماناغوا"]],["عواصم دول تطل على البحر المتوسط",0,["مدريد","باريس","روما","أثينا","أنقرة","دمشق","بيروت","القاهرة","طرابلس","تونس"]]],"flags":[["دول في علمها نجمة",0,["الصين","فيتنام","تركيا","المغرب","سوريا","أمريكا","أستراليا","البرازيل","الأردن","الصومال"]],["دول في علمها هلال",0,["تركيا","تونس","الجزائر","باكستان","ماليزيا","ليبيا","أذربيجان","تركمانستان","أوزبكستان","موريتانيا"]],["دول علمها أحمر وأبيض بس",0,["اليابان","كندا","سويسرا","الدنمارك","بولندا","إندونيسيا","النمسا","تونس","تركيا","البحرين"]],["دول في علمها اللون الأخضر",0,["السعودية","باكستان","البرازيل","نيجيريا","إيطاليا","المكسيك","أيرلندا","بنغلاديش","الجزائر","الإمارات"]],["دول في علمها طير أو حيوان",0,["المكسيك","مصر","ألبانيا","زامبيا","أوغندا","بابوا غينيا الجديدة","سريلانكا","بوتان","الإكوادور","دومينيكا"]],["دول علمها ثلاث خطوط عمودية",0,["فرنسا","إيطاليا","أيرلندا","بلجيكا","رومانيا","تشاد","مالي","نيجيريا","المكسيك","بيرو"]],["دول علمها ثلاث خطوط أفقية",0,["ألمانيا","روسيا","هولندا","النمسا","المجر","بلغاريا","اليمن","مصر","العراق","سوريا"]],["دول في علمها صليب",0,["الدنمارك","السويد","النرويج","فنلندا","آيسلندا","سويسرا","بريطانيا/المملكة المتحدة","جورجيا","اليونان","تونغا"]]],"which_country":[["الدول المجاورة للسعودية",0,["الأردن","العراق","الكويت","قطر","الإمارات","عمان/سلطنة عمان","اليمن","البحرين"]],["كل الدول اللي تحد ألمانيا",0,["الدنمارك","بولندا","التشيك","النمسا","سويسرا","فرنسا","لوكسمبورغ","بلجيكا","هولندا"]],["كل الدول اللي تحد الصين",0,["روسيا","منغوليا","كازاخستان","قيرغيزستان","طاجيكستان","أفغانستان","باكستان","الهند","نيبال","بوتان","ميانمار","لاوس","فيتنام","كوريا الشمالية"]],["دول ما عندها بحر",0,["سويسرا","النمسا","المجر","التشيك","أفغانستان","منغوليا","بوليفيا","باراغواي","إثيوبيا","كازاخستان"]],["كل دول أمريكا الجنوبية",0,["البرازيل","الأرجنتين","تشيلي","كولومبيا","بيرو","فنزويلا","الإكوادور","بوليفيا","باراغواي","الأوروغواي","غيانا","سورينام"]],["دول جزرية",0,["اليابان","الفلبين","إندونيسيا","آيسلندا","مدغشقر","سريلانكا","كوبا","نيوزيلندا","البحرين","مالطا"]],["أكبر عشر دول مساحة",0,["روسيا","كندا","أمريكا","الصين","البرازيل","أستراليا","الهند","الأرجنتين","كازاخستان","الجزائر"]],["الدول الأوروبية اللي تحد فرنسا",0,["بلجيكا","لوكسمبورغ","ألمانيا","سويسرا","إيطاليا","موناكو","إسبانيا","أندورا"]],["كل الدول اللي يمر فيها خط الاستواء",0,["الإكوادور","كولومبيا","البرازيل","ساو تومي وبرينسيب","الغابون","الكونغو","الكونغو الديمقراطية","أوغندا","كينيا","الصومال","المالديف","إندونيسيا","كيريباتي"]]],"din_aam":[["أركان الإسلام وأركان الإيمان",0,["الشهادتان","الصلاة","الزكاة","الصوم/الصيام","الحج","الإيمان بالله","الملائكة","الكتب","الرسل","اليوم الآخر","القدر"]],["الحواميم السبع",0,["غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف"]],["كل السور اللي تسمّت باسم نبي",0,["يونس","هود","يوسف","إبراهيم","محمد","نوح"]],["كل السور اللي تسمّت باسم حيوان أو حشرة",0,["البقرة","الأنعام","النحل","النمل","العنكبوت","الفيل"]],["الأشهر الهجرية بالترتيب",1,["محرم","صفر","ربيع الأول","ربيع الآخر/ربيع الثاني","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"]],["صلوات مفروضة ومسنونة",0,["الفجر","الظهر","العصر","المغرب","العشاء","الوتر","الضحى","التراويح","الاستسقاء","الكسوف"]],["آخر عشر سور في المصحف بالترتيب",1,["الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"]],["ملائكة ورد ذكر أسمائهم",0,["جبريل","ميكائيل","إسرافيل","مالك","رضوان","هاروت","ماروت","منكر","نكير","ملك الموت"]],["من أسماء القرآن الكريم",0,["القرآن","الفرقان","الذكر","الكتاب","التنزيل","النور","الهدى","الموعظة","الشفاء","الرحمة"]]],"kahf":[["أشخاص وأقوام ذُكروا في سورة الكهف",0,["أصحاب الكهف/الفتية","الكلب","صاحب الجنتين","صاحبه المؤمن","موسى","فتى موسى","الخضر/العبد الصالح","الغلام","ذو القرنين","يأجوج ومأجوج","إبليس","آدم"]],["كل السور اللي تبدأ بالحمد أو التسبيح",0,["الفاتحة","الأنعام","الكهف","سبأ","فاطر","الإسراء","الحديد","الحشر","الصف","الجمعة","التغابن","الأعلى"]],["السور من الإسراء إلى النور بالترتيب",1,["الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور"]]],"sahaba":[["العشرة المبشرون بالجنة",0,["أبو بكر","عمر","عثمان","علي","طلحة","الزبير","عبدالرحمن بن عوف","سعد بن أبي وقاص","سعيد بن زيد","أبو عبيدة"]],["أمهات المؤمنين",0,["خديجة","سودة","عائشة","حفصة","زينب بنت خزيمة","أم سلمة","زينب بنت جحش","جويرية","أم حبيبة","صفية","ميمونة"]],["قادة الفتوحات من الصحابة",0,["خالد بن الوليد","أبو عبيدة","عمرو بن العاص","سعد بن أبي وقاص","النعمان بن مقرن","شرحبيل بن حسنة","يزيد بن أبي سفيان","المثنى بن حارثة","القعقاع بن عمرو","عتبة بن غزوان"]],["صحابة من الأنصار",0,["سعد بن معاذ","سعد بن عبادة","أبو أيوب الأنصاري","معاذ بن جبل","أبي بن كعب","زيد بن ثابت","أنس بن مالك","حسان بن ثابت","أسيد بن حضير","البراء بن مالك"]],["أبناء وبنات النبي ﷺ",0,["القاسم","عبدالله","إبراهيم","زينب","رقية","أم كلثوم","فاطمة"]],["ألقاب صحابة مشهورة",0,["الصديق","الفاروق","ذو النورين","أسد الله","سيف الله","أمين الأمة","حبر الأمة","ذو الجناحين","حواري رسول الله","غسيل الملائكة"]],["من أوائل من أسلم",0,["خديجة","أبو بكر","علي","زيد بن حارثة","عثمان","الزبير","عبدالرحمن بن عوف","سعد بن أبي وقاص","طلحة","بلال"]]],"seerah":[["غزوات النبي ﷺ المشهورة",0,["بدر","أحد","الخندق/الأحزاب","خيبر","فتح مكة","حنين","تبوك","بني قريظة","بني المصطلق","ذات الرقاع"]],["من أسماء النبي ﷺ وصفاته",0,["محمد","أحمد","الماحي","الحاشر","العاقب","المصطفى","الأمين","الصادق","نبي الرحمة","خاتم النبيين"]],["أماكن في السيرة النبوية",0,["مكة","المدينة/يثرب","غار حراء","غار ثور","الطائف","قباء","بدر","أحد","الحبشة","الحديبية"]],["من رعى النبي ﷺ في طفولته وشبابه",0,["آمنة","حليمة السعدية","ثويبة","أم أيمن","عبدالمطلب","أبو طالب","فاطمة بنت أسد"]],["ملوك وأمراء أرسل لهم النبي ﷺ كتباً",0,["هرقل","كسرى","المقوقس","النجاشي","المنذر بن ساوى","جيفر وعبد","الحارث الغساني","هوذة بن علي"]]],"anbiya":[["أنبياء من ذرية إبراهيم عليه السلام",0,["إسماعيل","إسحاق","يعقوب","يوسف","موسى","هارون","داود","سليمان","زكريا","يحيى","عيسى","محمد"]],["أقوام وأمم أهلكها الله",0,["قوم نوح","عاد","ثمود","قوم لوط","مدين","فرعون وقومه","أصحاب الفيل","قارون","سبأ"]],["الكتب السماوية والصحف",0,["القرآن","التوراة","الإنجيل","الزبور","صحف إبراهيم","صحف موسى"]],["أنبياء أُرسلوا إلى بني إسرائيل",0,["موسى","هارون","داود","سليمان","زكريا","يحيى","عيسى","إلياس","اليسع"]],["أنبياء أبناء أنبياء",0,["إسماعيل","إسحاق","يعقوب","يوسف","سليمان","يحيى"]],["الآيات التسع اللي آتاها الله موسى",0,["العصا","اليد","الطوفان","الجراد","القمل","الضفادع","الدم","السنين","نقص الثمرات"]]],"ghazawat":[["الغزوات اللي قاتل فيها النبي ﷺ بنفسه",0,["بدر","أحد","الخندق","بني قريظة","بني المصطلق","خيبر","فتح مكة","حنين","الطائف"]],["الغزوات الكبرى بالترتيب",1,["بدر","أحد","الخندق","خيبر","فتح مكة","حنين","الطائف","تبوك"]],["معارك الفتوحات الإسلامية",0,["اليرموك","القادسية","نهاوند","أجنادين","جلولاء","المدائن","حصن بابليون","ذات الصواري","البويب","الجسر"]],["شهداء مشهورون في غزوة أحد",0,["حمزة","مصعب بن عمير","حنظلة","عبدالله بن جحش","أنس بن النضر","سعد بن الربيع","عبدالله بن جبير","عمرو بن الجموح","عبدالله بن عمرو بن حرام","اليمان"]],["قادة المشركين في الغزوات",0,["أبو جهل","أبو سفيان","عتبة بن ربيعة","أمية بن خلف","خالد بن الوليد","عكرمة بن أبي جهل","صفوان بن أمية","مالك بن عوف","عمرو بن عبد ود","الوليد بن عتبة"]]],"huroof":[["دول تبدأ بحرف الباء",0,["البرازيل","بلجيكا","بولندا","البرتغال","باكستان","بنغلاديش","البحرين","بلغاريا","بيرو","بوليفيا"]],["حيوانات تبدأ بحرف الفاء",0,["فيل","فأر","فهد","فراشة","فرس النهر","فقمة","فلامنغو","فنك","فرس"]],["فواكه وخضار تبدأ بحرف الباء",0,["برتقال","بطيخ","بطاطس","باذنجان","بصل","بازلاء","بروكلي","بابايا","بامية","بقدونس"]],["أسماء أولاد تبدأ بحرف العين",0,["عبدالله","عمر","علي","عثمان","عبدالرحمن","عادل","عمار","عزيز","عيسى","عماد"]],["أسماء بنات تبدأ بحرف النون",0,["نورة","نوف","نجلاء","نهى","نادية","نسرين","نجود","نوال","ندى","نجوى"]],["أدوات مطبخ تبدأ بحرف الميم",0,["ملعقة","مقلاة","مغرفة","مصفاة","ميكروويف","مبشرة","موقد","ملاحة","مضرب","مكنسة"]],["مهن تبدأ بحرف الميم",0,["مهندس","محامي","معلم","ممرض","مزارع","محاسب","مبرمج","مصور","مذيع","ميكانيكي"]],["ألوان تبدأ بحرف الألف أو الباء",0,["أحمر","أزرق","أخضر","أصفر","أسود","أبيض","برتقالي","بنفسجي","بني","بيج"]]],"maloomat_aama":[["كواكب المجموعة الشمسية من الأقرب للشمس",1,["عطارد","الزهرة","الأرض","المريخ","المشتري","زحل","أورانوس","نبتون"]],["القارات والمحيطات",0,["آسيا","أفريقيا","أوروبا","أمريكا الشمالية","أمريكا الجنوبية","أستراليا/أوقيانوسيا","أنتاركتيكا/القارة القطبية الجنوبية","المحيط الهادئ","المحيط الأطلسي","المحيط الهندي","المحيط المتجمد الشمالي","المحيط الجنوبي"]],["عجائب الدنيا السبع الجديدة",0,["سور الصين العظيم","البتراء","الكولوسيوم","تشيتشن إيتزا","ماتشو بيتشو","تاج محل","تمثال المسيح الفادي","أهرامات الجيزة"]],["أطول أنهار العالم",0,["النيل","الأمازون","اليانغتسي","المسيسيبي","ينيسي","النهر الأصفر","أوب","بارانا","الكونغو","آمور"]],["أعضاء جسم الإنسان",0,["القلب","الكبد","الرئتان/الرئة","الكلى/الكلية","الدماغ/المخ","المعدة","الأمعاء","البنكرياس","الطحال","الجلد"]],["أجهزة جسم الإنسان",0,["الجهاز الهضمي","الجهاز التنفسي","الجهاز الدوري","الجهاز العصبي","الجهاز الهيكلي","الجهاز العضلي","الجهاز البولي","الجهاز التناسلي","الجهاز المناعي","جهاز الغدد الصماء"]],["عملات العالم",0,["الريال","الدولار","اليورو","الين","الجنيه الإسترليني","الروبية","اليوان","الروبل","الدرهم","الدينار"]],["رياضات أولمبية",0,["كرة القدم","السباحة","ألعاب القوى","الجمباز","الملاكمة","المصارعة","الجودو","التنس","كرة السلة","رفع الأثقال"]],["أكثر اللغات انتشاراً",0,["العربية","الإنجليزية","الإسبانية","الفرنسية","الصينية","الهندية","البرتغالية","الروسية","اليابانية","الألمانية"]],["شركات تقنية عالمية",0,["آبل","مايكروسوفت","غوغل","أمازون","سامسونج","ميتا","إنفيديا","تسلا","سوني","هواوي"]]],"car_parts":[["قطع داخل محرك السيارة",0,["المكبس/البستم","الصمامات/البلوف","عمود الكرنك/الكرنك","عمود الكامات/الكامة","البواجي/شمعات الإشعال","رأس المحرك/الراس","البلوك/كتلة المحرك","سير التوقيت/الكاتينة","الحذافة/الفلايويل","الرديتر/المبرد"]],["قطع نظام الفرامل",0,["الفحمات","الهوبات/الأقراص","الكاليبر","الماستر","زيت الفرامل","خراطيم الفرامل","الطنابير","نظام ABS/مانع الانغلاق","فرامل اليد/الهاند بريك","دواسة الفرامل"]],["سوائل وزيوت السيارة",0,["زيت المحرك/زيت المكينة","زيت القير","زيت الفرامل","سائل التبريد/ماء الرديتر","زيت الدركسون/زيت الباور","ماء المساحات","البنزين","الديزل","زيت الدفرنس","ماء البطارية"]],["أجزاء خارجية للسيارة",0,["الصدام","الكبوت","الشنطة/الصندوق","المرايات","الأنوار الأمامية/الكشافات","الشبك","الرفرف","الجنوط","الزجاج الأمامي","المساحات"]],["أجزاء داخل مقصورة السيارة",0,["الدركسون/المقود","الطبلون/العدادات","عصا القير","الكراسي/المقاعد","حزام الأمان","الإيرباق/الوسائد الهوائية","المكيف","فرامل اليد","دواسة البنزين","الشاشة/المسجل"]],["شركات سيارات يابانية",0,["تويوتا","نيسان","هوندا","مازدا","ميتسوبيشي","سوبارو","سوزوكي","لكزس","إنفينيتي","إيسوزو"]],["شركات سيارات ألمانية",0,["مرسيدس","بي إم دبليو","أودي","فولكس فاجن","بورشه","أوبل","مايباخ"]],["شركات سيارات أمريكية",0,["فورد","شفروليه","جي إم سي","كاديلاك","دودج","جيب","كرايسلر","تسلا","لينكولن","بويك"]],["أنظمة السيارات الحديثة",0,["مثبت السرعة/الكروز","حساسات الركن","الكاميرا الخلفية","التشغيل بالبصمة/زر التشغيل","نظام منع الانزلاق","مراقبة النقطة العمياء","المحافظة على المسار","الكروز التكيفي","الفرامل التلقائية","حساس ضغط الإطارات"]],["شركات سيارات إيطالية وفرنسية",0,["فيراري","لامبورغيني","فيات","ألفا روميو","مازيراتي","بيجو","رينو","سيتروين","بوغاتي","دي إس"]]]};
+const MODES = {
+  classic: {name: "تحدي الفئات", pick: 3, icon: "letters", c: "#8b6cff", desc: "لوحة ٣٦ سؤال من ١٠٠ إلى ٦٠٠ نقطة، والأعلى نقاط يفوز."},
+  threes:  {name: "الثلاث ثلاثات", pick: 3, icon: "hex", c: "#f0653f", desc: "لوحة ٦٠ مربع: جاوب وخذ المربع، وأول فريق يكمّل ٣ ثلاثيات يفوز."},
+  topten:  {name: "توب تن", pick: 2, icon: "bars", c: "#1a9fe0", desc: "١٢ قائمة، كل قائمة فيها أجوبة مخفية. مين يكشف أكثر؟"}
+};
+const MODE_SCREEN = {classic: "play", threes: "threes", topten: "topten"};
+let mode = "classic";
+const NPICK = () => MODES[mode].pick;
+const ttkey = (cid, l) => "tt:" + cid + ":" + l[0];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+function freshFor(c){
+  if (mode === "topten") return Math.floor((TT[c.id] || []).filter(l => !used.has(ttkey(c.id, l))).length / 3);
+  if (mode === "threes") return Math.floor(c.questions.filter(q => !used.has(qkey(c, q))).length / 10);
+  return freshGames(c);
+}
+
+(function renderModes(){
+  $("modes").innerHTML = Object.entries(MODES).map(([k, m]) => `<button class="mode" data-m="${k}" style="--c:${m.c};--c2:${shade(m.c)}">
+    <svg class="i" viewBox="0 0 24 24">${ICONS[m.icon]}</svg><div><b>${m.name}</b><span>${m.desc}</span></div></button>`).join("");
+  $("modes").querySelectorAll(".mode").forEach(b => b.onclick = () => {
+    if (role === "viewer") return toast("الليدر هو اللي يختار اللعبة");
+    mode = b.dataset.m; picks = {1:[], 2:[]}; active = 1; game = null;
+    show("setup"); renderSetup();
+  });
+})();
+
+function gameSummary(g){
+  const gm = g.mode || "classic";
+  if (gm === "threes"){
+    const a = g.tri[1], b = g.tri[2], ta = g.tiles.filter(t => t.owner === 1).length, tb = g.tiles.filter(t => t.owner === 2).length;
+    return {a, b, win: a !== b ? (a > b ? 1 : 2) : ta !== tb ? (ta > tb ? 1 : 2) : 0, done: `${nf.format(ta + tb)} من ${nf.format(60)} مربع`};
+  }
+  if (gm === "topten"){
+    const a = g.scores[1], b = g.scores[2];
+    return {a, b, win: a === b ? 0 : a > b ? 1 : 2, done: `الجولة ${nf.format(Math.min(g.ri + 1, 12))} من ${nf.format(12)}`};
+  }
+  const a = g.scores[1], b = g.scores[2], n = g.cols.reduce((n, c) => n + c.tiles.filter(t => t.done).length, 0);
+  return {a, b, win: a === b ? 0 : a > b ? 1 : 2, done: `${nf.format(n)} من ${nf.format(36)} سؤال`};
+}
+function openModeGame(){
+  if (game.mode === "threes"){ show("threes"); renderThrees(); if (game.finished) renderEnd2(); }
+  else { show("topten"); renderTT(); if (game.finished) renderEnd2(); }
+}
+function scoreBar(el, valFn, subFn){
+  $(el).innerHTML = [1,2].map(t => `
+    <div class="sc t${t} ${game.turn === t ? "turn" : ""}">
+      <span class="av">${esc([...game.names[t].trim()][0] || "؟")}</span>
+      <div class="nm">${esc(game.names[t])}<br><small>دوره الحين</small></div>
+      <div class="pts">${valFn(t)}${subFn ? `<div style="font-size:.8rem;font-weight:700;color:var(--muted)">${subFn(t)}</div>` : ""}</div>
+    </div>`).join("");
+}
+function renderEnd2(){
+  const s = gameSummary(game);
+  if (currentScreen !== "end") show("end");
+  const unit = game.mode === "threes" ? "ثلاثية" : "نقطة";
+  $("end").innerHTML = `<div class="trophy"><svg class="i" viewBox="0 0 24 24">${ICONS.trophy}</svg></div>
+    <h1>${esc(s.win ? "الفائز: " + game.names[s.win] : "تعادل!")}</h1>
+    <p class="big"><span class="a">${esc(game.names[1])} ${nf.format(s.a)}</span> — <span class="b">${nf.format(s.b)} ${esc(game.names[2])}</span></p>
+    <p class="muted" style="margin-top:-14px">${MODES[game.mode].name}، بعدد ${unit === "ثلاثية" ? "الثلاثيات" : "النقاط"}</p>
+    <div class="welcome-actions"><button class="btn big" id="again">لعبة جديدة</button><button class="btn ghost big" id="endsave">حفظ تقدّمي</button></div>`;
+  $("again").onclick = newGame;
+  $("endsave").onclick = () => openSave("save");
+}
+$("quit3").onclick = $("quitT").onclick = newGame;
+$("tomine3").onclick = $("tomineT").onclick = () => { clearInterval(ttTimer); show("mygames"); renderMine(); };
+
+/* ================= الثلاث ثلاثات =================
+   Board: 6 categories (columns) x 10 rows. A team claims a square by answering its question.
+   A triple = 3 squares of one team in a row (across, down or diagonal); its squares are then locked
+   and can't be part of another triple. Question difficulty for the team picking a square:
+   easy (100-200 level) normally, medium (300-400) if it extends a line, hard (500-600) if it completes a triple. */
+const DIRS = [[1,0],[0,1],[1,1],[1,-1]], W3 = 6, H3 = 10;
+function startThrees(){
+  const ids = [...picks[1], ...picks[2]];
+  game = {mode: "threes", names: {1: teamName(1), 2: teamName(2)}, secs: +$("secs").value, cats: ids,
+    tiles: Array.from({length: W3 * H3}, (_, i) => ({c: i % W3, r: Math.floor(i / W3), owner: 0, lock: 0})),
+    tri: {1: 0, 2: 0}, lines: [], turn: 1, id: Date.now(), finished: false};
+  saveGame(); show("threes"); renderThrees();
+  if (ids.some(id => byId[id].questions.some(q => q.m))) loadWorld().catch(() => {});
+}
+function windows3(ti){
+  const {c, r} = game.tiles[ti], out = [];
+  for (const [dc, dr] of DIRS) for (let s = -2; s <= 0; s++){
+    const idx = [0,1,2].map(k => { const x = c + (s + k) * dc, y = r + (s + k) * dr; return x < 0 || x >= W3 || y < 0 || y >= H3 ? -1 : y * W3 + x; });
+    if (!idx.includes(-1)) out.push(idx);
+  }
+  return out;
+}
+function heat(t, ti){ /* 0 easy, 1 medium, 2 hard (would complete a triple) */
+  let best = 0;
+  for (const w of windows3(ti)){
+    let mine = 0, ok = true;
+    for (const i of w){ if (i === ti) continue; const o = game.tiles[i]; if (o.owner === t && !o.lock) mine++; else if (o.owner) { ok = false; break; } }
+    if (ok) best = Math.max(best, mine);
+  }
+  return best;
+}
+function claim3(ti, t){
+  game.tiles[ti].owner = t;
+  for (const w of windows3(ti)){
+    if (w.every(i => game.tiles[i].owner === t && !game.tiles[i].lock)){
+      game.tri[t]++; w.forEach(i => game.tiles[i].lock = game.tri[t]); game.lines.push({t, w});
+      return true;
+    }
+  }
+  return false;
+}
+function renderThrees(){
+  scoreBar("score3", t => `${nf.format(game.tri[t])}<small style="font-size:.4em"> من ٣</small>`, t => `${nf.format(game.tiles.filter(x => x.owner === t).length)} مربع`);
+  const own = game.tiles.filter(t => t.owner).length;
+  $("progtxt3").textContent = `${nf.format(own)} من ${nf.format(60)} مربع`;
+  $("progbar3").style.width = (own / 60 * 100) + "%";
+  const wide = innerWidth > innerHeight && innerWidth > 700;
+  const head = ci => { const id = game.cats[ci], [ic, col] = META[id] || ["sparkle", "#8b6cff"];
+    return `<div class="t3head" style="--c:${col};--c2:${shade(col)}"><svg class="i" viewBox="0 0 24 24">${ICONS[ic]}</svg><span>${esc(catName(id))}</span></div>`; };
+  const cell = ti => { const t = game.tiles[ti], col = (META[game.cats[t.c]] || ["", "#8b6cff"])[1];
+    const h = !t.owner && !game.finished && role !== "viewer" ? heat(game.turn, ti) : 0;
+    return `<button class="t3 ${t.owner ? "o" + t.owner : ""} ${t.lock ? "lk" : ""} ${h ? "h" + h : ""}" data-i="${ti}" style="--c:${col}" ${t.owner || game.finished ? "disabled" : ""} aria-label="${esc(catName(game.cats[t.c]))}"></button>`; };
+  let html = "";
+  if (wide){ for (let c = 0; c < W3; c++){ html += head(c); for (let r = 0; r < H3; r++) html += cell(r * W3 + c); } }
+  else { for (let c = 0; c < W3; c++) html += head(c); for (let r = 0; r < H3; r++) for (let c = 0; c < W3; c++) html += cell(r * W3 + c); }
+  $("t3grid").className = "t3wrap" + (wide ? " wide" : "");
+  $("t3grid").innerHTML = html;
+  $("t3grid").querySelectorAll(".t3:not(:disabled)").forEach(b => b.onclick = () => openThree(+b.dataset.i));
+  sync();
+}
+addEventListener("resize", () => { if (currentScreen === "threes" && game && game.mode === "threes") renderThrees(); });
+function openThree(ti){
+  if (role === "viewer" || game.finished) return;
+  const t = game.tiles[ti], cat = byId[game.cats[t.c]], d = heat(game.turn, ti);
+  const pair = [[1,2],[3,4],[5,6]][d];
+  const freshAt = l => cat.questions.some(q => q.l === l && !used.has(qkey(cat, q)));
+  const opts = pair.filter(freshAt), level = (opts.length ? opts : pair)[Math.floor(Math.random() * (opts.length || pair.length))];
+  const q = pickQuestion(cat, level);
+  const tile = {level, ...q, dl: ["سؤال سهل", "سؤال متوسط", "سؤال صعب: يكمّل ثلاثية"][d]};
+  cur = {ti, tile, col: {id: cat.id}};
+  used.add(tile.key); saveUsed();
+  showTile({id: cat.id}, tile);
+  left = game.secs * 1000; paused = false; runTimer();
+  sync();
+}
+function threesAward(w){
+  const ti = cur.ti, made = w ? claim3(ti, w) : false;
+  game.turn = 3 - game.turn;
+  if (game.tri[1] >= 3 || game.tri[2] >= 3 || game.tiles.every(t => t.owner)) game.finished = true;
+  saveGame(); closeModal(); renderThrees();
+  if (made && !game.finished) toast("ثلاثية لـ " + game.names[w] + "!");
+  if (game.finished) setTimeout(() => { renderEnd2(); sync(); }, made ? 900 : 200);
+}
+
+/* ================= توب تن =================
+   4 categories (2 per team) x 3 lists = 12 rounds, rotating through the categories. Teams take turns
+   guessing; a right guess opens its slot (+10), a wrong one is a strike. 3 strikes and the team is out
+   of the round; the round ends when all 10 are found or both teams are out. */
+let ttTimer = null, ttLeft = 0, ttPeek = false, ttNew = -1, ttMsg = {t: "", k: ""};
+function startTT(){
+  const ids = [...picks[1], ...picks[2]];
+  const lists = ids.map(id => {
+    const all = TT[id], fresh = shuffle(all.filter(l => !used.has(ttkey(id, l))));
+    return fresh.length >= 3 ? fresh.slice(0, 3) : fresh.concat(shuffle(all.filter(l => !fresh.includes(l)))).slice(0, 3);
+  });
+  const rounds = [];
+  for (let k = 0; k < 3; k++) ids.forEach((id, ci) => { const l = lists[ci][k]; rounds.push({cat: id, t: l[0], o: l[1], items: l[2], found: Array(l[2].length).fill(0), strikes: {1: 0, 2: 0}, done: false, seen: false}); });
+  game = {mode: "topten", names: {1: teamName(1), 2: teamName(2)}, secs: +$("secs").value, cats: ids, rounds, ri: 0, scores: {1: 0, 2: 0}, turn: 1, id: Date.now(), finished: false};
+  ttPeek = false; saveGame(); show("topten"); renderTT();
+}
+const nrm2 = s => norm(s).replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/[^\p{L}\p{N} ]/gu, " ").split(/\s+/).filter(Boolean).map(w => w.length > 3 ? w.replace(/^ال/, "") : w).join(" ");
+function lev(a, b){
+  if (Math.abs(a.length - b.length) > 3) return 9;
+  let p = Array.from({length: b.length + 1}, (_, j) => j);
+  for (let i = 1; i <= a.length; i++){
+    const q = [i];
+    for (let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    p = q;
+  }
+  return p[b.length];
+}
+function matchItem(g, items){
+  const G = nrm2(g), Gf = G.replace(/ /g, "");
+  if (Gf.length < 2) return -1;
+  let best = -1, bs = 9;
+  items.forEach((it, i) => it.split("/").forEach(alt => {
+    const A = nrm2(alt), Af = A.replace(/ /g, "");
+    let s = 9;
+    if (Af === Gf) s = 0;
+    else {
+      const d = lev(Gf, Af), tol = Af.length >= 8 ? 2 : Af.length >= 4 ? 1 : 0;
+      if (d <= tol) s = 1 + d;
+      else if (Gf.length >= 3 && A.split(" ").some(w => w.length >= 3 && (w === Gf || (w.length >= 6 && lev(w, Gf) <= 1)))) s = 4;
+      else if (Gf.length >= 4 && Af.includes(Gf) && Gf.length >= Af.length * 0.6) s = 5;
+    }
+    if (s < bs){ bs = s; best = i; }
+  }));
+  return best;
+}
+const curRound = () => game.rounds[game.ri];
+function ttStartTurn(){
+  clearInterval(ttTimer);
+  const r = curRound();
+  if (!r || r.done || game.finished || role === "viewer") return;
+  ttLeft = game.secs;
+  const paint = () => { const el = $("tttime"); if (el){ el.textContent = nf.format(ttLeft); el.classList.toggle("low", ttLeft <= 5); } };
+  paint();
+  ttTimer = setInterval(() => { ttLeft = Math.max(0, ttLeft - 1); paint(); if (!ttLeft){ clearInterval(ttTimer); beep(); } }, 1000);
+}
+function ttNext(){ /* pass the turn, skipping a team that is out of strikes */
+  const r = curRound(), o = 3 - game.turn;
+  if (r.found.every(Boolean) || (r.strikes[1] >= 3 && r.strikes[2] >= 3)){ r.done = true; clearInterval(ttTimer); return; }
+  if (r.strikes[o] < 3) game.turn = o;
+}
+function ttFound(i, how){
+  const r = curRound();
+  r.found[i] = game.turn; game.scores[game.turn] += 10; ttNew = i;
+  ttMsg = {t: (how || "صح!") + " +١٠ لـ " + game.names[game.turn], k: "ok"};
+  ttNext(); saveGame(); renderTT(); ttStartTurn();
+}
+function ttWrong(text){
+  const r = curRound();
+  r.strikes[game.turn]++;
+  ttMsg = {t: (text ? "«" + text + "» مو بالقائمة. " : "") + "غلطة على " + game.names[game.turn] + (r.strikes[game.turn] >= 3 ? "، وطلعوا من الجولة" : ""), k: "no"};
+  ttNext(); saveGame(); renderTT(); ttStartTurn();
+}
+function ttGuess(){
+  const inp = $("ttin"), text = inp.value.trim(), r = curRound();
+  if (!text || r.done) return;
+  const i = matchItem(text, r.items);
+  inp.value = "";
+  if (i >= 0 && r.found[i]){ ttMsg = {t: "«" + r.items[i].split("/")[0] + "» انكشف من قبل، جرّبوا غيره", k: "no"}; renderTT(); return; }
+  if (i >= 0) ttFound(i); else ttWrong(text);
+}
+function renderTT(){
+  const r = curRound();
+  scoreBar("scoreT", t => nf.format(game.scores[t]), t => `غلطات <span class="strikes">${[0,1,2].map(k => `<i class="${r && r.strikes[t] > k ? "on" : ""}">✕</i>`).join("")}</span>`);
+  $("progtxtT").textContent = `الجولة ${nf.format(Math.min(game.ri + 1, 12))} من ${nf.format(12)}`;
+  $("progbarT").style.width = (game.ri / 12 * 100) + "%";
+  if (!r){ $("ttbox").innerHTML = ""; return; }
+  if (!r.seen && role !== "viewer"){
+    r.seen = true; used.add(ttkey(r.cat, [r.t])); saveUsed();
+    game.turn = game.ri % 2 ? 2 : 1; saveGame(); setTimeout(ttStartTurn, 0);
+  }
+  const viewer = role === "viewer";
+  const slot = (it, i) => {
+    const f = r.found[i], txt = esc(it.split("/")[0]);
+    const cls = f ? "f" + f : r.done ? "rv" : ttPeek ? "peek" : "";
+    const inner = f || r.done || ttPeek ? txt : "";
+    return `<button class="tslot ${cls} ${i === ttNew ? "new" : ""}" data-i="${i}" ${f || r.done || !ttPeek || viewer ? "disabled" : ""}><span class="n">${nf.format(i + 1)}</span><span class="tx">${inner}</span></button>`;
+  };
+  const left10 = r.found.filter(f => !f).length;
+  $("ttbox").innerHTML = `
+    <div class="tthead">${art(r.cat)}<div><small>${esc(catName(r.cat))}${r.o ? " · مرتّبة" : ""}</small><h2>${esc(r.t)}</h2></div></div>
+    ${r.done ? `<div class="ttturn">انتهت الجولة${left10 ? "، وهذي الأجوبة اللي ما انكشفت" : "، انكشفت كلها!"}</div>`
+      : `<div class="ttturn">دور <span class="t${game.turn}">${esc(game.names[game.turn])}</span>${viewer ? "" : `<span class="tttimer" id="tttime">${nf.format(game.secs)}</span>`}</div>`}
+    <div class="ttmsg ${ttMsg.k}">${esc(ttMsg.t)}</div>
+    <div class="ttslots">${r.items.map(slot).join("")}</div>
+    ${viewer ? "" : r.done
+      ? `<div class="ttbar" style="justify-content:center"><button class="btn big" id="ttgo">${game.ri >= 11 ? "النتيجة" : "الجولة التالية"}</button></div>`
+      : `<div class="ttbar"><input id="ttin" placeholder="اكتب الجواب اللي قاله الفريق" autocomplete="off" aria-label="الجواب"><button class="btn" id="ttok">تحقّق</button><button class="btn ghost" id="ttno">غلط</button></div>
+         <div class="ttbar" style="justify-content:center;margin-top:8px"><button class="btn ghost" id="ttextra" title="جواب صحيح بس مو من العشرة اللي بالقائمة">صح بس مو بالقائمة (+٥)</button></div>
+         <div class="ttbar" style="justify-content:center;margin-top:8px"><button class="link" id="ttpeek">${ttPeek ? "إخفاء الأجوبة" : "وضع المقدّم: أظهر الأجوبة لي"}</button><button class="link" id="ttend">إنهاء الجولة</button></div>`}`;
+  ttNew = -1;
+  if (viewer) return;
+  if (r.done){ $("ttgo").onclick = () => { ttMsg = {t: "", k: ""}; ttPeek = false; game.ri++; if (game.ri >= 12){ game.finished = true; saveGame(); renderEnd2(); sync(); return; } saveGame(); renderTT(); }; sync(); return; }
+  $("ttok").onclick = ttGuess;
+  $("ttin").onkeydown = e => { if (e.key === "Enter") ttGuess(); };
+  $("ttno").onclick = () => ttWrong("");
+  $("ttextra").onclick = () => { game.scores[game.turn] += 5; ttMsg = {t: "جواب صحيح من خارج القائمة: +٥ لـ " + game.names[game.turn], k: "ok"}; ttNext(); saveGame(); renderTT(); ttStartTurn(); };
+  $("ttpeek").onclick = () => { ttPeek = !ttPeek; renderTT(); };
+  $("ttend").onclick = () => {
+    const b = $("ttend");
+    if (!b.dataset.armed){ b.dataset.armed = "1"; b.textContent = "اضغط مرة ثانية للتأكيد"; return; }
+    r.done = true; clearInterval(ttTimer); saveGame(); renderTT();
+  };
+  $("ttbox").querySelectorAll(".tslot:not(:disabled)").forEach(b => b.onclick = () => ttFound(+b.dataset.i, "صح"));
+  sync();
+}
+
 
 /* ================= admin: edit questions, publish custom.json to GitHub =================
    The site's built-in questions stay in this file. custom.json (same folder) holds whole
