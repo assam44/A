@@ -201,6 +201,10 @@ body.viewer .tile,body.viewer .card,body.viewer .teamtab{cursor:default}
 .vstat b{display:block;font-size:1.6rem;font-weight:900;color:var(--accent)}
 .vstat span{font-size:.85rem;color:var(--muted)}
 .vstats .muted{grid-column:1/-1;font-size:.82rem}
+.edpic{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.edpic img{max-width:100%;max-height:200px;border-radius:12px;border:1px solid var(--line)}
+.edurl summary{cursor:pointer;color:var(--muted);font-size:.85rem}
+.edurl input{width:100%;margin-top:6px}
 .admstat.dirty{border-color:var(--t1);background:#fff4ef}
 .admsel{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:6px}
 .qrow{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;text-align:start;width:100%;margin-bottom:8px;color:var(--fg)}
@@ -594,7 +598,10 @@ body.playmode .roombar{background:#fff;color:#1d1b3a}
     <label class="f" for="edlv">النقاط (الصعوبة)<select id="edlv"></select></label>
     <label class="f" for="edq">السؤال<textarea class="ed" id="edq" rows="3"></textarea></label>
     <label class="f" for="eda">الجواب<textarea class="ed" id="eda" rows="2"></textarea></label>
-    <label class="f" for="edimg">رابط صورة (اختياري)<input type="text" id="edimg" dir="ltr" placeholder="https://..."></label>
+    <div class="edpic"><img id="edpicprev" alt="صورة السؤال" hidden><div class="bar2">
+      <label class="btn ghost" for="edpicfile">📷 صورة من الألبوم</label><input type="file" id="edpicfile" accept="image/*" hidden>
+      <button class="btn ghost" id="edpicdel" hidden>شيل الصورة</button></div></div>
+    <details class="edurl"><summary>أو حط رابط صورة</summary><input type="text" id="edimg" dir="ltr" placeholder="https://..."></details>
     <p class="muted" id="edextra" style="margin:0;font-size:.85rem"></p>
     <p id="edmsg" class="muted" style="margin:0;min-height:1.2em"></p>
     <div class="qactions"><button class="btn" id="edsave">حفظ</button><button class="btn ghost" id="eddel">حذف السؤال</button><button class="btn ghost" id="edclose">إلغاء</button></div>
@@ -1900,11 +1907,29 @@ function openEditor(catId, idx){
   $("edtitle").textContent = idx == null ? "سؤال جديد" : "تعديل سؤال";
   $("edcat").innerHTML = $("admcat").innerHTML.replace(/ \([^)]*\)</g, "<"); $("edcat").value = catId;
   $("edlv").innerHTML = LV.map(l => `<option value="${l}">${nf.format(l * 100)} نقطة</option>`).join(""); $("edlv").value = q.l;
-  $("edq").value = q.q; $("eda").value = q.a; $("edimg").value = q.img || "";
+  $("edq").value = q.q; $("eda").value = q.a; edPic = q.img || ""; $("edimg").value = /^https:/.test(edPic) ? edPic : ""; showEdPic();
   $("edextra").textContent = q.f ? "هذا سؤال علم، الصورة تبقى نفسها." : q.m ? "هذا سؤال خريطة، الخريطة تبقى نفسها." : q.c ? "هذا سؤال ألوان نادي، الألوان تبقى نفسها." : "";
   $("eddel").hidden = idx == null; $("eddel").dataset.armed = ""; $("eddel").textContent = "حذف السؤال";
   $("edmsg").textContent = ""; $("edm").hidden = false;
 }
+let edPic = "";
+function showEdPic(){ $("edpicprev").hidden = !edPic; if (edPic) $("edpicprev").src = edPic; $("edpicdel").hidden = !edPic; }
+$("edpicdel").onclick = () => { edPic = ""; $("edimg").value = ""; showEdPic(); };
+$("edimg").oninput = () => { const v = $("edimg").value.trim(); edPic = v; showEdPic(); };
+$("edpicfile").onchange = e => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = () => {
+    const M = 1000, k = Math.min(1, M / Math.max(img.naturalWidth, img.naturalHeight));
+    const cv = document.createElement("canvas"); cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k);
+    const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(img, 0, 0, cv.width, cv.height);
+    URL.revokeObjectURL(url);
+    edPic = cv.toDataURL("image/jpeg", 0.8); $("edimg").value = ""; showEdPic();
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); $("edmsg").textContent = "ما قدرت أفتح الصورة"; };
+  img.src = url;
+};
 $("admadd").onclick = () => openEditor(admCat, null);
 $("edclose").onclick = () => $("edm").hidden = true;
 function setList(id, list){
@@ -1916,13 +1941,13 @@ function setList(id, list){
 }
 function setCat(id, list){
   setList(id, list);
-  lsSet(ADM_DRAFT, draft);
+  try { localStorage.setItem(ADM_DRAFT, JSON.stringify(draft)); } catch(e){ toast("الذاكرة امتلت، انشر التعديلات الحين عشان ما تضيع الصور"); }
   applyQuestions(); openAdmin();
 }
 $("edsave").onclick = () => {
-  const qq = $("edq").value.trim(), aa = $("eda").value.trim(), img = $("edimg").value.trim();
+  const qq = $("edq").value.trim(), aa = $("eda").value.trim(), img = edPic;
   if (!qq || !aa) return $("edmsg").textContent = "اكتب السؤال والجواب";
-  if (img && !/^https:\/\//.test(img)) return $("edmsg").textContent = "رابط الصورة لازم يبدأ بـ https://";
+  if (img && !/^(https:\/\/|data:image\/|img\/)/.test(img)) return $("edmsg").textContent = "رابط الصورة لازم يبدأ بـ https://";
   const {catId, idx} = edTarget, to = $("edcat").value, lv = +$("edlv").value;
   const base = idx == null ? {} : {...byId[catId].questions[idx]};
   const nq = {...base, l: lv, q: qq, a: aa}; if (img) nq.img = img; else delete nq.img;
@@ -2019,6 +2044,20 @@ $("admpub").onclick = async () => {
         body: JSON.stringify({message: "صورة فئة " + catName(id), content: v.split(",")[1], sha: isha})});
       if (!ip.ok) throw new Error("ما قدرت أرفع صورة فئة " + catName(id) + " (" + ip.status + ")");
       file.imgs[id] = `img/${id}.jpg?v=${Date.now()}`;
+    }
+    for (const [cid, list] of Object.entries(file.cats)){   /* question pictures from the album go into img/q/ */
+      for (let i = 0; i < list.length; i++){
+        const v = list[i].img;
+        if (!v || !v.startsWith("data:")) continue;
+        const path = `img/q/${cid}-${h32(v)}.jpg`, iu = `https://api.github.com/repos/${gh.repo}/contents/${path}`;
+        const ig = await fetch(iu + "?t=" + Date.now(), {headers: H, cache: "no-store"});
+        if (!ig.ok){
+          const ip = await fetch(iu, {method: "PUT", headers: {...H, "Content-Type": "application/json"},
+            body: JSON.stringify({message: "صورة سؤال في " + catName(cid), content: v.split(",")[1]})});
+          if (!ip.ok) throw new Error("ما قدرت أرفع صورة سؤال في " + catName(cid) + " (" + ip.status + ")");
+        }
+        list[i] = {...list[i], img: path};
+      }
     }
     const p = await fetch(url, {method: "PUT", headers: {...H, "Content-Type": "application/json"},
       body: JSON.stringify({message: "تعديل الأسئلة من لوحة المشرف", content: b64(JSON.stringify(file)), sha: shaOld})});
