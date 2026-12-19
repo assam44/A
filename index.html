@@ -196,6 +196,11 @@ body.viewer .tile,body.viewer .card,body.viewer .teamtab{cursor:default}
 #admin .bar2{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 #admin .bar2 .btn{padding:10px 16px}
 .admstat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:.92rem}
+.vstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.vstat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center}
+.vstat b{display:block;font-size:1.6rem;font-weight:900;color:var(--accent)}
+.vstat span{font-size:.85rem;color:var(--muted)}
+.vstats .muted{grid-column:1/-1;font-size:.82rem}
 .admstat.dirty{border-color:var(--t1);background:#fff4ef}
 .admsel{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:6px}
 .qrow{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;text-align:start;width:100%;margin-bottom:8px;color:var(--fg)}
@@ -479,6 +484,7 @@ body.playmode .roombar{background:#fff;color:#1d1b3a}
     <button class="iconbtn" id="back3" aria-label="رجوع للبداية"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <h1>لوحة المشرف</h1>
   </div>
+  <div class="vstats" id="vstats"><div class="muted">جاري تحميل الإحصائيات…</div></div>
   <div class="admstat" id="admstat"></div>
   <div class="bar2">
     <button class="btn" id="admadd">إضافة سؤال</button>
@@ -1297,12 +1303,34 @@ async function initCloud(){
   catch(e){ $("loginbtn").textContent = "تسجيل الدخول (يحتاج إنترنت)"; return; }
   firebase.initializeApp(FIREBASE_CONFIG);
   fb = {auth: firebase.auth(), db: firebase.firestore()};
+  trackVisit();
   fb.auth.onAuthStateChanged(async u => { fbUser = u; renderAccount(); if (u) await pullCloud(); });
+}
+function dayKey(off){ const d = new Date(Date.now() + (off || 0) * 864e5 + 3 * 36e5); return d.toISOString().slice(0, 10); }
+function statBump(fields, doc){
+  if (!fb) return Promise.resolve();
+  const inc = firebase.firestore.FieldValue.increment, o = {};
+  Object.entries(fields).forEach(([k, n]) => o[k] = inc(n));
+  return fb.db.collection("stats").doc(doc || "main").set(o, {merge: true});
+}
+function trackVisit(){
+  try {
+    if (!localStorage.getItem("shd-dev")) statBump({visitors: 1, guests: 1}).then(() => localStorage.setItem("shd-dev", "1"), () => {});
+    const dk = dayKey();
+    if (localStorage.getItem("shd-day") !== dk) statBump({visitors: 1}, "d-" + dk).then(() => localStorage.setItem("shd-day", dk), () => {});
+  } catch(e){}
+}
+async function trackLogin(d){
+  try {
+    if (!d.counted){ await statBump({users: 1}); await fb.db.collection("users").doc(fbUser.uid).set({counted: true}, {merge: true}); d.counted = true; }
+    if (localStorage.getItem("shd-dev") === "1"){ await statBump({guests: -1}); localStorage.setItem("shd-dev", "2"); }
+  } catch(e){}
 }
 async function pullCloud(){
   try {
     const snap = await fb.db.collection("users").doc(fbUser.uid).get();
     const d = snap.exists ? snap.data() : {};
+    trackLogin(d);
     (d.used || []).forEach(k => used.add(k));
     if (d.uh){
       const hs = new Set(String(d.uh).split(".").filter(Boolean));
@@ -1324,7 +1352,7 @@ function pushCloud(now){
   if (!fb || !fbUser || role === "viewer") return;
   clearTimeout(pushT);
   pushT = setTimeout(() => {
-    fb.db.collection("users").doc(fbUser.uid).set({uh: [...used].map(h32).join("."), games: loadGames().slice(0, 12), updated: Date.now()}).catch(() => toast("ما قدرت أحفظ في حسابك، تأكد من الإنترنت"));
+    fb.db.collection("users").doc(fbUser.uid).set({uh: [...used].map(h32).join("."), games: loadGames().slice(0, 12), updated: Date.now()}, {merge: true}).catch(() => toast("ما قدرت أحفظ في حسابك، تأكد من الإنترنت"));
   }, now ? 0 : 1500);
 }
 function renderAccount(){
@@ -1813,7 +1841,21 @@ function openAdmin(){
   $("admcat").innerHTML = [...DATA].sort((a,b) => (GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group)) || a.name.localeCompare(b.name, "ar"))
     .map(c => `<option value="${c.id}">${esc(c.name)} (${nf.format(c.questions.length)})</option>`).join("");
   $("admcat").value = admCat;
-  show("admin"); renderAdmin();
+  show("admin"); renderAdmin(); loadStats();
+}
+async function loadStats(){
+  const box = $("vstats");
+  if (!fb){ box.innerHTML = `<div class="muted">الإحصائيات تحتاج إنترنت.</div>`; return; }
+  try {
+    const col = fb.db.collection("stats");
+    const days = [...Array(7)].map((_, i) => dayKey(-i));
+    const [m, ...ds] = await Promise.all([col.doc("main").get(), ...days.map(d => col.doc("d-" + d).get())]);
+    const v = m.exists ? m.data() : {}, dv = ds.map(x => x.exists ? (x.data().visitors || 0) : 0);
+    const card = (n, t) => `<div class="vstat"><b>${nf.format(Math.max(0, n || 0))}</b><span>${t}</span></div>`;
+    box.innerHTML = card(v.users, "حساب مسجّل") + card(v.guests, "زائر بدون تسجيل") + card(v.visitors, "كل الأجهزة اللي دخلت")
+      + card(dv[0], "زوار اليوم") + card(dv.reduce((a, b) => a + b, 0), "زوار آخر ٧ أيام")
+      + `<div class="muted">العد بدأ من ١٩ ديسمبر ٢٠٢٦. الزائر يتحسب مرة وحدة لكل جهاز، ولو سجّل دخول ينتقل من الزوار للمسجّلين.</div>`;
+  } catch(e){ box.innerHTML = `<div class="muted">ما قدرت أحمّل الإحصائيات. تأكد إن قواعد Firestore فيها جزء الإحصائيات.</div>`; }
 }
 $("back3").onclick = () => show("welcome");
 $("admlock").onclick = () => { lsSet(ADM_OK, null); show("welcome"); toast("انقفلت اللوحة"); };
