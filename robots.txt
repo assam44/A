@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://assam44.github.io/A/sitemap.xml
