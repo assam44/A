@@ -214,6 +214,9 @@ body.viewer .tile,body.viewer .card,body.viewer .teamtab{cursor:default}
 .ans .aimg{display:block;max-width:min(420px,100%);max-height:40vh;border-radius:14px;margin:10px auto 0;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
 .edurl summary{cursor:pointer;color:var(--muted);font-size:.85rem}
 .edurl input{width:100%;margin-top:6px}
+.social{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 4px;padding:10px 18px;border-radius:99px;background:#111;color:#fff;text-decoration:none;font-weight:800;width:max-content;max-width:100%;box-shadow:0 8px 20px -10px rgba(0,0,0,.6)}
+.social .sicon{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#25f4ee,#fe2c55);font-size:1.1rem}
+.social b{display:block;font-size:.8rem;opacity:.75;font-weight:700}
 .admstat.dirty{border-color:var(--t1);background:#fff4ef}
 .admsel{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:6px}
 .qrow{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;text-align:start;width:100%;margin-bottom:8px;color:var(--fg)}
@@ -466,6 +469,7 @@ body.playmode .roombar{background:#fff;color:#1d1b3a}
   <div class="room-actions" hidden><button class="btn ghost" id="savebtn">حفظ تقدّمي</button><button class="btn ghost" id="loadbtn">استرجاع تقدّمي</button></div>
   <div class="installtip" id="installtip" hidden>نصيحة: ثبّت اللعبة كتطبيق عشان ما ينمسح تقدّمك. في سفاري اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»، وافتحها بعدها من الأيقونة دايماً.</div>
 
+  <a class="social" href="https://www.tiktok.com/@bzj.8300" target="_blank" rel="noopener"><span class="sicon">♪</span><span>تابعنا على تيك توك<b dir="ltr">@bzj.8300</b></span></a>
   <button class="link admlink" id="admbtn">دخول المشرف</button>
   <div class="joinbox" id="joinbox" hidden><input id="joincode" maxlength="6" placeholder="الكود" autocomplete="off" autocapitalize="characters" aria-label="كود الغرفة"><button class="btn" id="joingo">دخول</button><p id="joinmsg"></p></div>
 </section>
