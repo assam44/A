@@ -1001,19 +1001,19 @@ function showTile(col, tile){
     const im = media.querySelector("img"); im.src = tile.img;
     im.addEventListener("error", () => { media.hidden = true; }, {once: true});
   }
-  if (tile.c){
+  if (tile.c && !tile.img){
     const sh = "M50 4 92 18v38c0 30-20 50-42 60C28 106 8 86 8 56V18z", w = 84 / tile.c.length;
     media.innerHTML = `<div class="crestwrap"><svg class="crest" viewBox="0 0 100 122" aria-label="ألوان النادي"><defs><clipPath id="crestclip"><path d="${sh}"/></clipPath></defs>
       <g clip-path="url(#crestclip)">${tile.c.map((col, i) => `<rect x="${8 + i * w}" y="0" width="${w + .5}" height="122" fill="${col}"/>`).join("")}</g>
       <path d="${sh}" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="3"/></svg><small>ألوان النادي</small></div>`;
   }
-  if (tile.f){
+  if (tile.f && !tile.img){
     /* crisp vector flag (flag-icons, MIT) from the CDN; the embedded picture is the offline fallback */
     media.innerHTML = `<img class="flagimg" alt="علم دولة" src="https://cdn.jsdelivr.net/npm/flag-icons@7/flags/4x3/${tile.f.toLowerCase()}.svg">`;
     const img = media.querySelector("img");
     img.addEventListener("error", () => { img.src = FLAGS[tile.f]; img.classList.add("fallback"); }, {once: true});
   }
-  if (tile.m){
+  if (tile.m && !tile.img){
     media.innerHTML = '<div class="mapload">جاري تحميل الخريطة…</div>';
     loadWorld().then(() => { if (cur && cur.tile.key === tile.key) drawMap(media, tile.m); })
       .catch(() => { if (cur && cur.tile.key === tile.key) media.innerHTML = `<div class="mapload">ما قدرت أحمّل الخريطة، تأكدوا من الإنترنت.<br>تلميح بدالها: ${esc(tile.h)}</div>`; });
@@ -1928,7 +1928,7 @@ function openEditor(catId, idx){
   $("edcat").innerHTML = $("admcat").innerHTML.replace(/ \([^)]*\)</g, "<"); $("edcat").value = catId;
   $("edlv").innerHTML = LV.map(l => `<option value="${l}">${nf.format(l * 100)} نقطة</option>`).join(""); $("edlv").value = q.l;
   $("edq").value = q.q; $("eda").value = q.a; edPic = q.img || ""; $("edimg").value = /^https:/.test(edPic) ? edPic : ""; showEdPic(); edAPic = q.aimg || ""; showEdAPic();
-  $("edextra").textContent = q.f ? "هذا سؤال علم، الصورة تبقى نفسها." : q.m ? "هذا سؤال خريطة، الخريطة تبقى نفسها." : q.c ? "هذا سؤال ألوان نادي، الألوان تبقى نفسها." : "";
+  $("edextra").textContent = q.f ? "هذا سؤال علم: لو حطيت صورة للسؤال، تطلع صورتك بدل العلم." : q.m ? "هذا سؤال خريطة: لو حطيت صورة للسؤال، تطلع صورتك بدل الخريطة." : q.c ? "هذا سؤال ألوان نادي: لو حطيت صورة للسؤال، تطلع صورتك بدل الدرع المرسوم." : "";
   $("eddel").hidden = idx == null; $("eddel").dataset.armed = ""; $("eddel").textContent = "حذف السؤال";
   $("edmsg").textContent = ""; $("edm").hidden = false;
 }
