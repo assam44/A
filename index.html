@@ -313,6 +313,11 @@ body.playmode .roombar{background:#fff;color:#1d1b3a}
 .bcard svg{width:clamp(34px,6vw,58px);height:auto;color:color-mix(in srgb,var(--c) 85%,#000)}
 .bcard span{font-weight:900;font-size:clamp(.74rem,1.8vw,1.05rem);line-height:1.25;overflow-wrap:break-word;min-width:0;max-width:100%}
 .bcard em{position:absolute;inset-inline:0;bottom:0;font-style:normal;font-size:.66rem;font-weight:900;padding:2px 0;color:#fff}
+.bcard.pic{justify-content:flex-end;padding-bottom:22px;background:#222}
+.bcard.pic i{position:absolute;inset:0;background-size:cover;background-position:center}
+.bcard.pic::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.1) 55%,transparent)}
+.bcard.pic span{position:relative;z-index:2;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.bcard.pic em{z-index:2}
 .blk.t1 .bcard em{background:var(--t1)} .blk.t2 .bcard em{background:var(--t2)}
 .tile{position:relative;border-radius:14px;min-height:clamp(44px,calc((100dvh - 470px) / 6),74px);font-size:clamp(1rem,2.4vw,1.45rem);font-weight:900;font-variant-numeric:tabular-nums;
   color:color-mix(in srgb,var(--c) 80%,#000);background:color-mix(in srgb,var(--c) 9%,#fff);border:2px solid color-mix(in srgb,var(--c) 32%,#fff);transition:transform .15s,background .15s}
@@ -912,7 +917,9 @@ function renderBoard(){
   };
   const h = game.cols.map((c, ci) => { const [ic, col] = colr(c.id); return `<div class="blk t${c.owner}">
     <div class="pcol">${[0,1,2].map(r => btn(c, ci, r)).join("")}</div>
-    <div class="bcard" style="--c:${col}"><svg class="i" viewBox="0 0 24 24">${ICONS[ic]}</svg><span>${esc(catName(c.id))}</span><em>${esc(game.names[c.owner])}</em></div>
+    ${(() => { const im = catImg(c.id); return im
+      ? `<div class="bcard pic" style="--c:${col}"><i style="background-image:url('${im}')"></i><span>${esc(catName(c.id))}</span><em>${esc(game.names[c.owner])}</em></div>`
+      : `<div class="bcard" style="--c:${col}"><svg class="i" viewBox="0 0 24 24">${ICONS[ic]}</svg><span>${esc(catName(c.id))}</span><em>${esc(game.names[c.owner])}</em></div>`; })()}
     <div class="pcol">${[3,4,5].map(r => btn(c, ci, r)).join("")}</div></div>`; }).join("");
   $("board").innerHTML = h;
   $("board").querySelectorAll(".tile[data-c]").forEach(b => b.onclick = () => openTile(+b.dataset.c, +b.dataset.r));
