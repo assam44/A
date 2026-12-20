@@ -981,9 +981,19 @@ function drawMap(el, m){
 /* question modal + timer */
 let cur = null, timer = null, endAt = 0, left = 0, paused = false;
 
+function refreshTile(col, tile){
+  /* tiles are picked when the game starts; admin edits published later (or loaded a moment late)
+     must still show, so swap in the current version, or a fresh question if this one was edited or deleted */
+  const cat = byId[col.id]; if (!cat || tile.done) return;
+  const Q = cat.questions.find(q => qkey(cat, q) === tile.key && q.l === tile.level);
+  const fresh = Q ? {key: tile.key, q: Q.q, a: Q.a, f: Q.f, m: Q.m, h: Q.h, c: Q.c, img: Q.img, aimg: Q.aimg} : pickQuestion(cat, tile.level);
+  ["q", "a", "f", "m", "h", "c", "img", "aimg"].forEach(k => delete tile[k]);
+  Object.assign(tile, fresh);
+}
 function openTile(ci, r){
   if (role === "viewer") return;
   const col = game.cols[ci], tile = col.tiles[r];
+  refreshTile(col, tile);
   cur = {col, tile, ci, r, revealed: false};
   used.add(tile.key); saveUsed();
   showTile(col, tile);
