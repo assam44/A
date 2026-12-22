@@ -101,8 +101,12 @@ svg.i{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .t3.h2{background:#a8322b;border-color:#6e1c17;outline-color:#ffd9d4}
 .t3.o1,.t3.o2{outline:none;border-width:0;font-size:clamp(.62rem,2.8vw,.95rem)}
 .t3.o1{background:linear-gradient(145deg,var(--t1),#e2552f)} .t3.o2{background:linear-gradient(145deg,var(--t2),#0b8fd0)}
+.t3 b{left:auto;right:5px;inset-inline-start:auto}
+.t3 .num{position:absolute;top:3px;left:6px;font-style:normal;font-size:.62em;font-weight:900;opacity:.75}
+.t3 .tries{position:absolute;bottom:2px;left:0;right:0;font-style:normal;font-size:.9em;line-height:1;letter-spacing:2px;color:#fff;text-shadow:0 0 3px #000}
+.t3.dead{background:repeating-linear-gradient(135deg,#4b5563 0 8px,#374151 8px 16px);border-color:#1f2937;outline-color:#9ca3af;color:#e5e7eb;opacity:.85}
 .t3.lk{box-shadow:0 0 0 3px var(--gold),0 0 16px var(--gold)}
-.t3.lk::after{content:"★";position:absolute;top:2px;inset-inline-end:5px;font-size:.8em;color:#fff8d6;text-shadow:0 0 6px #7a5200}
+.t3.lk::after{content:"★";position:absolute;bottom:1px;inset-inline-end:5px;font-size:.8em;color:#fff8d6;text-shadow:0 0 6px #7a5200}
 .t3legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:10px}
 .t3legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px;vertical-align:middle}
 /* توب تن */
@@ -556,7 +560,7 @@ body.playmode .roombar{background:#fff;color:#1d1b3a}
   </div>
   <div class="score" id="score3"></div>
   <div id="t3grid"></div>
-  <div class="t3legend"><span><i style="background:#4f7d53"></i>سهل</span><span><i style="background:#d6a33e"></i>متوسط: جنب مربع مأخوذ</span><span><i style="background:#a8322b"></i>صعب: يكمّل لكم ثلاثية</span><span>★ ثلاثية محسوبة</span></div>
+  <div class="t3legend"><span><i style="background:#4f7d53"></i>سهل</span><span><i style="background:#d6a33e"></i>متوسط: جنب مربع مأخوذ</span><span><i style="background:#a8322b"></i>صعب: يكمّل ثلاثية لأي فريق</span><span><i style="background:#4b5563"></i>مقفل بعد ٣ محاولات</span><span>★ ثلاثية محسوبة</span></div>
 </section>
 
 <section id="topten" hidden>
@@ -1506,10 +1510,11 @@ function varShow(i){
   $("award").querySelectorAll("button").forEach(b => b.onclick = () => award(+b.dataset.w));
 }
 function replay3(){
-  game.tiles.forEach(t => { t.owner = 0; t.lock = 0; });
+  game.tiles.forEach(t => { t.owner = 0; t.lock = 0; t.tries = 0; t.dead = 0; });
   game.tri = {1: 0, 2: 0}; game.lines = [];
-  (game.log || []).forEach(e => { if (e.by && !game.tiles[e.ti].owner) claim3(e.ti, e.by); });
-  game.finished = game.tri[1] >= 3 || game.tri[2] >= 3 || game.tiles.every(t => t.owner);
+  (game.log || []).forEach(e => { const t = game.tiles[e.ti]; if (t.owner || t.dead) return;
+    if (e.by) claim3(e.ti, e.by); else { t.tries++; if (t.tries >= 3) t.dead = 1; } });
+  game.finished = game.tri[1] >= 3 || game.tri[2] >= 3 || game.tiles.every(t => t.owner || t.dead);
 }
 function varChange(w){
   const e = varCur;
@@ -1633,8 +1638,8 @@ function windows3(ti){
   }
   return out;
 }
-function heat(t, ti){ /* 0 easy, 1 medium (next to a taken square), 2 hard (would complete a triple for team t) */
-  for (const w of windows3(ti)) if (w.every(i => i === ti || (game.tiles[i].owner === t && !game.tiles[i].lock))) return 2;
+function heat(t, ti){ /* 0 easy, 1 medium (next to a taken square), 2 hard (would complete a triple for either team: hard for everyone) */
+  for (const tm of [1, 2]) for (const w of windows3(ti)) if (w.every(i => i === ti || (game.tiles[i].owner === tm && !game.tiles[i].lock))) return 2;
   const x = ti % W3, y = Math.floor(ti / W3);
   for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++){
     const nx = x + dx, ny = y + dy;
@@ -1660,9 +1665,10 @@ function renderThrees(){
   const wide = innerWidth > innerHeight && innerWidth > 700;
   const short = id => catName(id).replace(/\s*\(.*?\)\s*/g, "").replace(/^أغنية الجليد والنار$/, "الجليد والنار");
   const cell = ti => { const t = game.tiles[ti], id = game.cats[t.c], col = (META[id] || ["", "#8b6cff"])[1];
-    const h = !t.owner && !game.finished && role !== "viewer" ? heat(game.turn, ti) : 0;
-    const label = t.owner ? esc(game.names[t.owner]) : esc(short(id));
-    return `<button class="t3 ${t.owner ? "o" + t.owner : ""} ${t.lock ? "lk" : ""} ${h ? "h" + h : ""}" data-i="${ti}" style="--c:${col}" ${t.owner || game.finished ? "disabled" : ""} aria-label="${esc(catName(id))}">${t.owner ? "" : "<b></b>"}<span>${label}</span></button>`; };
+    const h = !t.owner && !t.dead && !game.finished ? heat(game.turn, ti) : 0;
+    const label = t.owner ? esc(game.names[t.owner]) : t.dead ? "مقفلة" : esc(short(id));
+    const tries = !t.owner && !t.dead && t.tries ? `<i class="tries">${"•".repeat(t.tries)}</i>` : "";
+    return `<button class="t3 ${t.owner ? "o" + t.owner : ""} ${t.dead ? "dead" : ""} ${t.lock ? "lk" : ""} ${h ? "h" + h : ""}" data-i="${ti}" style="--c:${col}" ${t.owner || t.dead || game.finished ? "disabled" : ""} aria-label="مربع ${ti + 1}: ${esc(catName(id))}"><em class="num">${nf.format(ti + 1)}</em>${t.owner || t.dead ? "" : "<b></b>"}<span>${label}</span>${tries}</button>`; };
   let html = "";
   if (wide){ for (let c = 0; c < W3; c++) for (let r = 0; r < H3; r++) html += cell(r * W3 + c); }
   else { for (let r = 0; r < H3; r++) for (let c = 0; c < W3; c++) html += cell(r * W3 + c); }
@@ -1674,6 +1680,7 @@ function renderThrees(){
 addEventListener("resize", () => { if (currentScreen === "threes" && game && game.mode === "threes") renderThrees(); });
 function openThree(ti){
   if (role === "viewer" || game.finished) return;
+  if (game.tiles[ti].owner || game.tiles[ti].dead) return;
   const t = game.tiles[ti], cat = byId[game.cats[t.c]], d = heat(game.turn, ti);
   const pair = [[1,2],[3,4],[5,6]][d];
   const freshAt = l => cat.questions.some(q => q.l === l && !used.has(qkey(cat, q)));
@@ -1690,10 +1697,13 @@ function openThree(ti){
 function threesAward(w){
   const ti = cur.ti, made = w ? claim3(ti, w) : false;
   const le = (game.log || []).filter(e => e.ti === ti).pop(); if (le) le.by = w;
+  let locked = false;
+  if (!w){ const t = game.tiles[ti]; t.tries = (game.log || []).filter(e => e.ti === ti).length || (t.tries || 0) + 1; if (t.tries >= 3){ t.dead = 1; locked = true; } }
   game.turn = 3 - game.turn;
-  if (game.tri[1] >= 3 || game.tri[2] >= 3 || game.tiles.every(t => t.owner)) game.finished = true;
+  if (game.tri[1] >= 3 || game.tri[2] >= 3 || game.tiles.every(t => t.owner || t.dead)) game.finished = true;
   saveGame(); closeModal(); renderThrees();
   if (made && !game.finished) toast("ثلاثية لـ " + game.names[w] + "!");
+  else if (locked && !game.finished) toast("المربع " + nf.format(ti + 1) + " انقفل بعد 3 محاولات");
   if (game.finished) setTimeout(() => { renderEnd2(); sync(); }, made ? 900 : 200);
 }
 
