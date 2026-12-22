@@ -796,6 +796,7 @@ function show(screen){
   ["welcome","setup","mygames","play","end","admin","threes","topten"].forEach(s => $(s).hidden = s !== screen);
   $("startbar").hidden = screen !== "setup" || role === "viewer";
   window.scrollTo(0,0);
+  try { if (role === "host") sync(); } catch(e){}
 }
 
 /* welcome */
@@ -1199,7 +1200,7 @@ function loadPeer(){
   return new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = PEER_JS; sc.onload = res; sc.onerror = () => rej(new Error("peer")); document.head.appendChild(sc); });
 }
 function snapshot(){
-  const scr = currentScreen === "welcome" ? "setup" : currentScreen === "mygames" ? (game && !game.finished ? "play" : "setup") : currentScreen;
+  const scr = currentScreen === "welcome" ? "welcome" : currentScreen === "mygames" ? (game && !game.finished ? "play" : "setup") : currentScreen;
   return {screen: currentScreen === "mygames" && game && !game.finished ? MODE_SCREEN[game.mode || "classic"] : scr, mode, names: {1: teamName(1), 2: teamName(2)}, secs: $("secs").value, picks, active, game,
     modal: cur ? {ci: cur.ci, r: cur.r, ti: cur.ti, tile: cur.ti != null ? cur.tile : null, revealed: !!cur.revealed, paused, left: paused ? left : Math.max(0, endAt - Date.now())} : null};
 }
@@ -1212,7 +1213,7 @@ function applySnap(sn){
   if (!sn || !sn.screen) return;
   $("n1").value = sn.names[1]; $("n2").value = sn.names[2]; $("secs").value = sn.secs;
   picks = sn.picks; active = sn.active; game = sn.game; mode = sn.mode || "classic";
-  if (currentScreen !== sn.screen) show(sn.screen);
+  if (currentScreen !== sn.screen){ show(sn.screen); if (sn.screen === "welcome") toast("الليدر يختار اللعبة…"); }
   if (sn.screen === "setup") renderSetup();
   else if (sn.screen === "threes" && game) renderThrees();
   else if (sn.screen === "topten" && game) renderTT();
@@ -1253,7 +1254,7 @@ async function createRoom(){
   const tryOpen = () => {
     roomCode = mkCode();
     peer = new Peer(pid(roomCode));
-    peer.on("open", () => { role = "host"; document.body.classList.add("host"); $("mkroom").disabled = false; renderRoom(); show("setup"); renderSetup(); toast("الغرفة جاهزة، أرسل الكود لخويك: " + roomCode); });
+    peer.on("open", () => { role = "host"; document.body.classList.add("host"); $("mkroom").disabled = false; renderRoom(); show("welcome"); toast("الغرفة جاهزة: " + roomCode + "، اختر اللعبة اللي تبونها"); });
     peer.on("error", e => {
       if (e.type === "unavailable-id"){ try { peer.destroy(); } catch(x){} tryOpen(); }
       else if (role !== "host"){ $("mkroom").disabled = false; toast("ما قدرت أسوي الغرفة، جرّب مرة ثانية"); }
