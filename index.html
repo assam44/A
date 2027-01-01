@@ -583,6 +583,8 @@ label.f.t1 input{box-shadow:inset 6px 0 0 var(--t1)}label.f.t2 input{box-shadow:
 .tttimer.low{background:var(--bad);color:#FFF8E7}
 .ttmsg.no{color:var(--bad)}
 
+.catreset{margin:26px auto 0;max-width:520px;text-align:center;background:var(--surface);border:2.5px solid var(--ink);border-radius:16px;padding:12px 14px;box-shadow:0 4px 0 var(--ink)}
+.catreset .row{display:flex;gap:8px;margin-top:8px}.catreset select{flex:1;min-width:0}.catreset small{display:block;margin-top:6px;color:var(--ok);font-weight:700}
 </style>
 </head>
 <body>
@@ -631,7 +633,8 @@ label.f.t1 input{box-shadow:inset 6px 0 0 var(--t1)}label.f.t2 input{box-shadow:
     <div class="chips" id="chips"></div>
   </div>
   <div id="cats"></div>
-  <div style="text-align:center;margin-top:22px"><button class="link" id="reset">تصفير الأسئلة المستخدمة</button></div>
+  <div class="catreset"><b>تصفير فئة وحدة</b><div class="row"><select id="resetcat"></select><button class="btn ghost" id="resetcatbtn">صفّرها</button></div><small id="resetcatmsg"></small></div>
+  <div style="text-align:center;margin-top:12px"><button class="link" id="reset">تصفير كل الأسئلة المستخدمة</button></div>
 </section>
 
 <section id="admin" hidden>
@@ -972,6 +975,7 @@ function renderSetup(){
     </button>`).join("");
   $("tabs").querySelectorAll("button").forEach(b => b.onclick = () => { if (role === "viewer") return toast("الليدر هو اللي يختار"); active = +b.dataset.t; renderSetup(); });
 
+  fillResetCat();
   $("setuptitle").textContent = (mode === "topten" ? "" : "اختيار الفئات · ") + MODES[mode].name;
   document.body.classList.toggle("ttsetup", mode === "topten");
   if (mode === "topten"){
@@ -2326,6 +2330,20 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
 $("joinbtn").onclick = () => { $("joinbox").hidden = !$("joinbox").hidden; if (!$("joinbox").hidden) $("joincode").focus(); };
 $("joingo").onclick = joinRoom;
 $("joincode").addEventListener("keydown", e => { if (e.key === "Enter") joinRoom(); });
+function fillResetCat(){
+  const sel = $("resetcat"); if (!sel) return;
+  const keep = sel.value;
+  const rows = DATA.map(c => [c, c.questions.filter(q => used.has(qkey(c, q))).length]).filter(r => r[1] > 0).sort((a, b) => catName(a[0].id).localeCompare(catName(b[0].id), "ar"));
+  sel.innerHTML = rows.length ? rows.map(([c, n]) => `<option value="${c.id}">${esc(catName(c.id))} · ${nf.format(n)} سؤال ملعوب</option>`).join("") : `<option value="">ما فيه فئة لعبتوا منها</option>`;
+  if (keep && rows.some(r => r[0].id === keep)) sel.value = keep;
+  $("resetcatbtn").disabled = !rows.length;
+}
+$("resetcatbtn").onclick = () => {
+  const id = $("resetcat").value, c = DATA.find(x => x.id === id); if (!c) return;
+  let n = 0; c.questions.forEach(q => { const k = qkey(c, q); if (used.delete(k)) n++; });
+  saveUsed(); renderSetup();
+  $("resetcatmsg").textContent = "تم: رجعت " + nf.format(n) + " سؤال في «" + catName(id) + "» كأنكم ما لعبتوها.";
+};
 $("reset").onclick = () => {
   used = new Set(); saveUsed(); renderSetup();
   $("hint").textContent = "تم تصفير الأسئلة المستخدمة.";
